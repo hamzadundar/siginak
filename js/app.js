@@ -98,6 +98,8 @@
   });
 
   /* ---------- başlat ---------- */
+  // Turkuaz yeni varsayılan: varsayılan gecede kalanlar bir kez turkuaza geçer (sonra seçim kullanıcının)
+  try { if (!localStorage.getItem('sgn-tema2')) { if (A.D.ayar.tema === 'gece') { A.D.ayar.tema = 'turkuaz'; A.kaydet(true); } localStorage.setItem('sgn-tema2', '1'); } } catch (err) {}
   A.temaUygula();
   var ilk = !A.D.kurulum;
   ciz(false);
