@@ -25,6 +25,20 @@
   --ar-renk:#1a1712;--golge:0 8px 24px rgba(60,45,10,.12);
   color-scheme:light;
 }
+:root[data-tema="turkuaz"]{
+  --zemin:#03100f;--zemin2:#061816;--kart:#0a1f1d;--kart2:#0d2624;--kenar:#143633;--kenar2:#1e4945;
+  --yazi:#e9f3f0;--sis:#94aea9;--sis2:#66827d;
+  --altin:#3ec2b1;--altin2:#86e3d6;--altin-z:rgba(62,194,177,.13);
+  --tur:#d8b56c;--tur-z:rgba(216,181,108,.13);--kirmizi:#e08b78;
+  --ar-renk:#f1fbf8;--golge:0 10px 30px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+:root[data-tema="turkuaz"] body{background:radial-gradient(120% 60% at 50% -10%,#0b2b28 0%,rgba(3,16,15,0) 60%) fixed,var(--zemin)}
+:root[data-tema="turkuaz"] .btn.ana{color:#02120f}
+:root[data-tema="turkuaz"] .kart{background:linear-gradient(180deg,rgba(134,227,214,.035),rgba(134,227,214,0) 40%),var(--kart)}
+:root[data-tema="turkuaz"] .ust .logo,:root[data-tema="turkuaz"] .ray .logo{animation:nefes 8s ease-in-out infinite}
+@keyframes nefes{0%,100%{filter:drop-shadow(0 0 0 rgba(62,194,177,0))}50%{filter:drop-shadow(0 0 8px rgba(62,194,177,.55))}}
+@media (prefers-reduced-motion:reduce){:root[data-tema="turkuaz"] .ust .logo,:root[data-tema="turkuaz"] .ray .logo{animation:none}}
 @media (prefers-color-scheme:light){
   :root[data-tema="oto"]{
     --zemin:#f6f1e6;--zemin2:#efe8d9;--kart:#fffdf8;--kart2:#f7f1e4;--kenar:#e3d9c4;--kenar2:#d3c6aa;

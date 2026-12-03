@@ -57,7 +57,7 @@
   /* ---------- kalıcı durum (localStorage; yoksa bellek) ---------- */
   // sehir: '' = henüz seçilmedi (yeni cihazda ilk açılışta şehir sorulur)
   var VARSAYILAN = {
-    ayar: { tema: 'gece', olcek: 1, arBoy: 0, meal: true, oku: true, arap: true, sehir: '', konum: null, hiz: 1, sira: 'mushaf', cinsiyet: 'e', sonraki: true },
+    ayar: { tema: 'turkuaz', olcek: 1, arBoy: 0, meal: true, oku: true, arap: true, sehir: '', konum: null, hiz: 1, sira: 'mushaf', cinsiyet: 'e', sonraki: true },
     son: null, isaret: [], namaz: {}, kaza: { sabah: 0, ogle: 0, ikindi: 0, aksam: 0, yatsi: 0, vitir: 0 },
     zikir: { secili: 0, sayi: 0, hedef: 33, gunluk: {}, toplam: 0 }, esma: {}, fav: [], sonDinle: null, kurulum: 0
   };
@@ -89,7 +89,7 @@
     if (D.sonDinle && !(sayi(D.sonDinle.s) && D.sonDinle.s >= 1 && D.sonDinle.s <= 114)) D.sonDinle = null;
     if (a.konum && !(sayi(a.konum.lat) && sayi(a.konum.lng) && Math.abs(a.konum.lat) <= 90 && Math.abs(a.konum.lng) <= 180)) a.konum = null;
     if (a.sehir === '__konum' && !a.konum) a.sehir = '';
-    if (['gece', 'gunduz', 'oto'].indexOf(a.tema) < 0) a.tema = 'gece';
+    if (['turkuaz', 'gece', 'gunduz', 'oto'].indexOf(a.tema) < 0) a.tema = 'turkuaz';
     if (!(a.hiz > 0 && a.hiz <= 3)) a.hiz = 1;
     if (!(a.olcek >= 0.85 && a.olcek <= 1.35)) a.olcek = 1;
     if (a.arBoy && !(a.arBoy >= 22 && a.arBoy <= 52)) a.arBoy = 0;

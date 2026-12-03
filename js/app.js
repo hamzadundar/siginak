@@ -12,11 +12,11 @@
   /* ---------- tema ---------- */
   A.temaUygula = function () {
     var a = A.D.ayar, r = document.documentElement;
-    r.setAttribute('data-tema', a.tema || 'gece');
+    r.setAttribute('data-tema', a.tema || 'turkuaz');
     r.style.setProperty('--olcek', a.olcek || 1);
     if (a.arBoy) r.style.setProperty('--ar-boy', a.arBoy + 'px'); else r.style.removeProperty('--ar-boy');
-    var koyu = a.tema === 'gece' || (a.tema === 'oto' && !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
-    var m = A.$('meta[name="theme-color"]'); if (m) m.setAttribute('content', koyu ? '#060a13' : '#f6f1e6');
+    var koyu = a.tema === 'gece' || a.tema === 'turkuaz' || (a.tema === 'oto' && !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
+    var m = A.$('meta[name="theme-color"]'); if (m) m.setAttribute('content', a.tema === 'turkuaz' ? '#03100f' : koyu ? '#060a13' : '#f6f1e6');
   };
   if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme: light)'); if (mq.addEventListener) mq.addEventListener('change', A.temaUygula); }
 

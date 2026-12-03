@@ -965,7 +965,7 @@
     var a = A.D.ayar, s = A.sehir();
     var anah = function (k, ad, alt) { return '<div class="ayar"><span class="ic">' + ad + (alt ? '<small>' + alt + '</small>' : '') + '</span><button class="anahtar" role="switch" aria-checked="' + !!a[k] + '" data-act="ayarAc" data-k="' + k + '" aria-label="' + ad + '"></button></div>'; };
     var h = '<div class="kart"><h2>Görünüm</h2>' +
-      '<div class="ayar"><span class="ic">Tema</span><div class="bolum" role="group" aria-label="Tema">' + [['gece', 'Gece'], ['gunduz', 'Gündüz'], ['oto', 'Otomatik']].map(function (x) {
+      '<div class="ayar"><span class="ic">Tema</span><div class="bolum" role="group" aria-label="Tema">' + [['turkuaz', 'Turkuaz'], ['gece', 'Gece'], ['gunduz', 'Gündüz'], ['oto', 'Oto']].map(function (x) {
         return '<button data-act="tema" data-v="' + x[0] + '" class="' + (a.tema === x[0] ? 'secili' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="ayar"><span class="ic">Yazı boyutu<small id="olDeg">%' + Math.round((a.olcek || 1) * 100) + '</small></span></div><input type="range" id="olcek" min="0.85" max="1.35" step="0.05" value="' + (a.olcek || 1) + '" aria-label="Yazı boyutu">' +
       '<div class="ayar"><span class="ic">Arapça boyutu<small id="arDeg">' + (a.arBoy || 'otomatik') + (a.arBoy ? ' px' : '') + '</small></span></div><input type="range" id="arBoy" min="22" max="52" step="1" value="' + (a.arBoy || 30) + '" aria-label="Arapça boyutu">' +
