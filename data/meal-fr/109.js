@@ -1,0 +1,2 @@
+/* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
+(window.__MEAL=window.__MEAL||{})[109]=["Dis: «O vous les infidèles!","Je n'adore pas ce que vous adorez.","Et vous n'êtes pas adorateurs de ce que j'adore.","Je ne suis pas adorateur de ce que vous adorez.","Et vous n'êtes pas adorateurs de ce que j'adore.","A vous votre religion, et à moi ma religion»."];

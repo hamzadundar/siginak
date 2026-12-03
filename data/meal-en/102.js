@@ -1,0 +1,2 @@
+/* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
+(window.__MEAL=window.__MEAL||{})[102]=["Competition in [worldly] increase diverts you","Until you visit the graveyards.","No! You are going to know.","Then no! You are going to know.","No! If you only knew with knowledge of certainty...","You will surely see the Hellfire.","Then you will surely see it with the eye of certainty.","Then you will surely be asked that Day about pleasure."];

@@ -1,0 +1,2 @@
+/* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
+(window.__MEAL=window.__MEAL||{})[111]=["Que périssent les deux mains d'Abû-Lahab et que lui-même périsse.","Sa fortune ne lui sert à rien, ni ce qu'il a acquis.","Il sera brûlé dans un Feu plein de flammes,","de même sa femme, la porteuse de bois,","à son cou, une corde de fibres."];

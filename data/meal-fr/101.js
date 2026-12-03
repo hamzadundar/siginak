@@ -1,0 +1,2 @@
+/* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
+(window.__MEAL=window.__MEAL||{})[101]=["Le fracas!","Qu'est-ce que le fracas?","Et qui te dira ce qu'est le fracas?","C'est le jour où les gens seront comme des papillons éparpillés,","et les montagnes comme de la laine cardée;","quant à celui dont la balance sera lourde","il sera dans une vie agréable;","et quant à celui dont la balance sera légère,","sa mère [destination] est un abîme très profond.","Et qui te dira ce que c'est?","C'est un Feu ardent."];

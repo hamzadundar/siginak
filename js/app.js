@@ -110,7 +110,7 @@
   /* çevrimdışı: yalnızca http(s) üzerinde service worker */
   if ('serviceWorker' in navigator && A.cevrimici) {
     var doldur = function () {   // eksik çevrimdışı dosyaları (sure metinleri, meal arama, dua sesleri) indirmeyi sürdür
-      navigator.serviceWorker.ready.then(function (k) { if (k.active) k.active.postMessage({ tip: 'doldur' }); }).catch(function () {});
+      navigator.serviceWorker.ready.then(function (k) { if (k.active) k.active.postMessage({ tip: 'doldur', dil: A.dil || 'tr' }); }).catch(function () {});
     };
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').then(function (k) {

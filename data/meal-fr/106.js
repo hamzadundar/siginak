@@ -1,0 +1,2 @@
+/* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
+(window.__MEAL=window.__MEAL||{})[106]=["A cause du pacte des Coraïch,","De leur pacte [concernant] les voyages d'hiver et d'été.","Qu'ils adorent donc le Seigneur de cette Maison [la Ka'ba],","qui les a nourris contre la faim et rassurés de la crainte!"];

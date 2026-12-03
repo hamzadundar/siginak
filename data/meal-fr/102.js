@@ -1,0 +1,2 @@
+/* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
+(window.__MEAL=window.__MEAL||{})[102]=["La course aux richesses vous distrait,","jusqu'à ce que vous visitiez les tombes.","Mais non! Vous saurez bientôt!","(Encore une fois)! Vous saurez bientôt!","Sûrement! Si vous saviez de science certaine.","Vous verrez, certes, la Fournaise.","Puis, vous la verrez certes, avec l'œil de la certitude.","Puis, assurément, vous serez interrogés, ce jour-là, sur les délices."];

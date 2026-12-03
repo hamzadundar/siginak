@@ -1,0 +1,2 @@
+/* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
+(window.__MEAL=window.__MEAL||{})[104]=["Malheur à tout calomniateur diffamateur,","qui amasse une fortune et la compte,","pensant que sa fortune l'immortalisera.","Mais non! Il sera certes, jeté dans la Hutamah.","Et qui te dira ce qu'est la Hutamah?","Le Feu attisé d'Allah","qui monte jusqu'aux cœurs.","Il se refermera sur eux,","en colonnes (de flammes) étendues."];

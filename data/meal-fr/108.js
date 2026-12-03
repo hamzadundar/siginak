@@ -1,0 +1,2 @@
+/* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
+(window.__MEAL=window.__MEAL||{})[108]=["Nous t'avons certes, accordé l'Abondance.","Accomplis la Salât pour ton Seigneur et sacrifie.","Celui qui te hait sera certes, sans postérité."];

@@ -1,0 +1,2 @@
+/* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
+(window.__MEAL=window.__MEAL||{})[114]=["Say, \"I seek refuge in the Lord of mankind,","The Sovereign of mankind.","The God of mankind,","From the evil of the retreating whisperer -","Who whispers [evil] into the breasts of mankind -","From among the jinn and mankind.\""];

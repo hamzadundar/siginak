@@ -1,0 +1,2 @@
+/* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
+(window.__MEAL=window.__MEAL||{})[112]=["Dis: «Il est Allah, Unique.","Allah, Le Seul à être imploré pour ce que nous désirons.","Il n'a jamais engendré, n'a pas été engendré non plus.","Et nul n'est égal à Lui»."];

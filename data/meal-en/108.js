@@ -1,0 +1,2 @@
+/* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
+(window.__MEAL=window.__MEAL||{})[108]=["Indeed, We have granted you, [O Muhammad], al-Kawthar.","So pray to your Lord and sacrifice [to Him alone].","Indeed, your enemy is the one cut off."];
