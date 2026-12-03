@@ -1,6 +1,10 @@
 /* Sığınak · temel: durum, yardımcılar, simgeler, yükleyici, ses yolları. Bağımlılık yok. */
 (function () {
   'use strict';
+  if (window.top !== window.self) {   // başka bir sitenin çerçevesine gömülmeyi reddet (tıklama tuzağı)
+    try { window.top.location.replace(window.location.href); } catch (err) {}
+    document.documentElement.innerHTML = ''; throw new Error('çerçeve');
+  }
   var A = window.A = {};
 
   /* ---------- DOM ---------- */
@@ -67,6 +71,7 @@
     if (tur(k) !== 'object') return h;
     for (var x in k) {
       if (!Object.prototype.hasOwnProperty.call(k, x)) continue;
+      if (x === '__proto__' || x === 'constructor' || x === 'prototype') continue;   // kötü niyetli yedek: prototip kirletme
       var v = k[x], d = h[x], td = tur(d), tv = tur(v);
       if (td === 'undefined') { h[x] = v; continue; }                                     // serbest anahtarlı alanlar (namaz, gunluk, esma)
       if (td === 'null') { if (tv === 'null' || tv === 'object') h[x] = v; continue; }  // son, sonDinle, konum
@@ -88,6 +93,8 @@
     if (D.son && !(sayi(D.son.s) && sayi(D.son.a) && D.son.s >= 1 && D.son.s <= 114 && D.son.a >= 1)) D.son = null;
     if (D.sonDinle && !(sayi(D.sonDinle.s) && D.sonDinle.s >= 1 && D.sonDinle.s <= 114)) D.sonDinle = null;
     if (a.konum && !(sayi(a.konum.lat) && sayi(a.konum.lng) && Math.abs(a.konum.lat) <= 90 && Math.abs(a.konum.lng) <= 180)) a.konum = null;
+    if (typeof a.sehir !== 'string' || a.sehir.length > 80) a.sehir = '';
+    if (a.konum && a.konum.yakin != null && (typeof a.konum.yakin !== 'string' || a.konum.yakin.length > 80)) a.konum.yakin = '';
     if (a.sehir === '__konum' && !a.konum) a.sehir = '';
     if (['turkuaz', 'gece', 'gunduz', 'oto'].indexOf(a.tema) < 0) a.tema = 'turkuaz';
     if (!(a.hiz > 0 && a.hiz <= 3)) a.hiz = 1;
@@ -123,6 +130,7 @@
   A.sifirla = function () { A.D = JSON.parse(JSON.stringify(VARSAYILAN)); A.kaydet(true); };
   A.disaAktar = function () { return JSON.stringify({ uygulama: 'siginak', surum: 1, tarih: new Date().toISOString(), veri: A.D }, null, 1); };
   A.iceAktar = function (metin) {
+    if (typeof metin !== 'string' || metin.length > 2000000) throw new Error('Bu dosya Sığınak yedeği değil.');
     var o = JSON.parse(metin);
     if (!o || o.uygulama !== 'siginak' || tur(o.veri) !== 'object') throw new Error('Bu dosya Sığınak yedeği değil.');
     A.D = duzelt(birlestir(JSON.parse(JSON.stringify(VARSAYILAN)), o.veri));

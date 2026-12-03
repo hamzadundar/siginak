@@ -1004,6 +1004,7 @@
       var f = A.$('#iceDosya');
       if (f) f.addEventListener('change', function () {
         var d = f.files && f.files[0]; if (!d) return;
+        if (d.size > 2000000) { A.toast('Bu dosya Sığınak yedeği değil.'); f.value = ''; return; }   // dev dosyayla sayfayı kilitleme
         var r = new FileReader();
         r.onload = function () { try { A.iceAktar(r.result); A.temaUygula(); A.toast('Veriler geri yüklendi'); A.yenile(); } catch (err) { A.toast(err && err.name === 'SyntaxError' ? 'Dosya okunamadı: geçerli bir yedek değil.' : (err.message || 'Dosya okunamadı')); } };
         r.readAsText(d);
