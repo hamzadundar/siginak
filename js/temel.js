@@ -182,7 +182,9 @@
     kalem: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
     gunes: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
     kitap: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/>',
-    hiz: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/>'
+    hiz: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/>',
+    paylas: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>',
+    mesaj: '<path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7z"/>'
   };
   A.ik = function (ad, sinif, etiket) {
     return '<svg class="ik' + (sinif ? ' ' + sinif : '') + '" viewBox="0 0 24 24"' + (etiket ? ' role="img" aria-label="' + A.e(etiket) + '"' : ' aria-hidden="true"') + '>' + (P[ad] || '') + '</svg>';

@@ -34,7 +34,8 @@
   E.daha = function () {
     A.panel('Bölümler', '<div class="hizli" style="grid-template-columns:repeat(2,1fr)">' + BOLUM.map(function (b) {
       return '<a class="hz" href="#/' + b[0] + '" data-act="panelKapat"><span class="ikk">' + ik(b[2]) + '</span><span class="ic"><b>' + b[1] + '</b></span></a>';
-    }).join('') + '<a class="hz" href="#/ara" data-act="panelKapat"><span class="ikk">' + ik('ara') + '</span><span class="ic"><b>Ara</b></span></a></div>');
+    }).join('') + '<a class="hz" href="#/ara" data-act="panelKapat"><span class="ikk">' + ik('ara') + '</span><span class="ic"><b>Ara</b></span></a>' +
+      '<button class="hz t" data-act="paylasPanel"><span class="ikk">' + ik('paylas') + '</span><span class="ic"><b>Paylaş</b></span></button></div>');
   };
   E.panelKapat = function () { A.panelKapat(); };
   E.ara = function () { location.hash = '#/ara'; };

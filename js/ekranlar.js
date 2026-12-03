@@ -276,12 +276,14 @@
     h += '<div class="kart ayet-gun"><div class="satir ara"><h2 style="margin:0">Günün ayeti</h2>' +
       A.oynBtn('calAyetler', ' data-s="' + ay.s + '" data-a="' + ay.a + '" data-b="' + ay.b + '"', ay.ref) + '</div>' +
       '<div class="ar" lang="ar" style="margin-top:6px">' + e(ar.join(' ')) + '</div><div class="tr">' + e(ay.tr) + '</div>' +
-      '<a class="ref" href="#/kuran/' + ay.s + '/' + ay.a + '">' + e(ay.ref) + ' ›</a></div>';
+      '<div class="satir ara" style="margin-top:8px"><a class="ref" style="margin:0" href="#/kuran/' + ay.s + '/' + ay.a + '">' + e(ay.ref) + ' ›</a>' +
+      '<button class="btn kk" data-act="gunAyetPaylas">' + ik('paylas', 'k') + 'Paylaş</button></div></div>';
     h += '<div class="hizli"><a class="hz" href="#/kalbim"><span class="ikk">' + ik('kalbim') + '</span><span class="ic"><b>Kalbim</b><small>Hâline göre ayet ve dua</small></span></a>' +
       '<a class="hz" href="#/dualar"><span class="ikk">' + ik('dualar') + '</span><span class="ic"><b>Dualar</b><small>' + S.dualar.length + ' dua · sesli</small></span></a></div>';
     return { t: 'Bugün', h: h, sonra: bugunSonra };
   };
   function bugunSonra() { A.vakitDongu(true); }
+  E.gunAyetPaylas = function () { var ay = gununAyeti(); A.paylas({ title: ay.ref, text: ay.tr + ' (' + ay.ref + ')' + String.fromCharCode(10, 10) + 'Sığınak · ' + A.LINK }); };
 
   /* =====================================================================
      KUR'AN · liste
@@ -459,7 +461,7 @@
   // kopyala/paylaş: ayetin Arapçası + meali; meal ortaksa hangi ayetlerin ortak meali olduğu yazılır
   function ayetYazi(a) {
     var v = window.__SURE[okSure][a - 1], ad = A.S(okSure)[2], g = A.mealGrup(okSure, a);
-    return v[0] + '\n\n' + v[2] + '\n(' + ad + ' ' + a + (g ? ' · meal: ' + ad + ' ' + g[0] + '–' + g[1] + ' ortak meali' : '') + ')';
+    return v[0] + '\n\n' + v[2] + '\n(' + ad + ' ' + a + (g ? ' · meal: ' + ad + ' ' + g[0] + '–' + g[1] + ' ortak meali' : '') + ')' + (A.LINK ? '\n\nSığınak · ' + A.LINK : '');
   }
   E.ayetaGit = function (el) {
     var x = A.$('#a' + el.getAttribute('data-a')); if (!x) return;

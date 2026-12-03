@@ -393,3 +393,18 @@ ol.madde li small,ul.madde li small{display:block;color:var(--sis);font-size:13p
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ---------- paylaş · yükle ---------- */
+.qr-kutu{display:flex;justify-content:center}
+.qr-kutu img{width:200px;height:200px;border-radius:16px;border:1px solid var(--kenar2);image-rendering:pixelated;background:#fbf6ea}
+.link-satir{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border:1px solid var(--kenar);border-radius:13px;background:var(--kart2);margin-bottom:10px}
+.link-satir span{flex:1;min-width:0;font-size:14px;color:var(--altin2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adim{margin:0;padding-left:20px;color:var(--sis);font-size:14.5px}
+.adim li{margin:4px 0}.adim b{color:var(--yazi);font-weight:500}
+.yukle-kart{border-color:color-mix(in srgb,var(--altin) 40%,var(--kenar));background:linear-gradient(160deg,var(--altin-z),transparent 70%),var(--kart)}
+.paylas-serit{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.paylas-serit .ikk{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--tur-z);color:var(--tur);flex:none}
+.paylas-serit .ic{flex:1;min-width:0}.paylas-serit b{display:block;font-weight:500;font-size:15px}
+.paylas-serit small{display:block;font-size:12.5px;color:var(--sis)}
+.paylas-serit>.ik{color:var(--sis2)}
