@@ -93,14 +93,28 @@
   au.addEventListener('error', function () {
     if (!au.getAttribute('src') || !P.su()) return;
     P.hata++;
-    if (A.cevrimici && navigator.onLine === false) { A.toast('İnternet yok. Bu ses henüz cihaza indirilmedi.', 3200); durakla(); return; }
+    var t0 = P.su();
+    // ayet sesi açılmadı (internet yok/zayıf) ama tam sure cihazdaysa: tam sureye geç
+    if (A.cevrimici && t0 && !t0.tam && t0.s && A.sureSesVar && 'caches' in window) {
+      au.pause();
+      Promise.all([A.sureSesVar(t0.s), caches.match(t0.src)]).then(function (r) {
+        if (P.su() !== t0) return;
+        if (r[0] && !r[1]) { A.toast('Ayet sesleri cihazda yok; tam sure çalınıyor.', 3000); P.cal([A.sureParca(t0.s)], 0, P.ayar); }
+        else hataDevam();
+      }, hataDevam);
+      return;
+    }
+    hataDevam();
+  });
+  function hataDevam() {
+    if (A.cevrimici && navigator.onLine === false) { A.toast('İnternet yok. Bu ses cihazda değil: Ayarlar › Ses’ten indir.', 3600); durakla(); return; }
     if (P.hata >= 3) { A.toast('Ses açılamadı. İnternet bağlantısını kontrol et.', 3200); durakla(); return; }
     // sıradaki parça varsa ona geç; yoksa sessizce durma, kullanıcıya söyle
     setTimeout(function () {
       if (P.i + 1 < P.q.length) P.git(P.i + 1);
       else { A.toast(A.cevrimici ? 'Ses açılamadı. İnternet bağlantısını kontrol et.' : 'Ses dosyası bulunamadı.', 3200); durakla(); }
     }, 700);
-  });
+  }
   var sonZaman = 0;
   au.addEventListener('timeupdate', function () {
     if (typeof P.uyku === 'number' && Date.now() >= P.uyku) { P.uyku = null; durakla(); A.toast('Uyku zamanlayıcısı: durduruldu'); return; }

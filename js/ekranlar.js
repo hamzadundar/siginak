@@ -511,39 +511,118 @@
   /* ---------- çevrimdışı indirme (yalnız http/https) ---------- */
   var SES_ONBELLEK = 'sgn-ses-v1';
   A.SES_ONBELLEK = SES_ONBELLEK;
+  // bir surenin tüm ses dosyaları: tam sure + besmele + her ayet
+  function sesListe(s) {
+    var R = A.S(s), u = [A.sesYolu('sure', s), A.sesYolu('ayet', '001001')];
+    for (var a = 1; a <= R[6]; a++) u.push(A.sesYolu('ayet', A.kod(s, a)));
+    return u;
+  }
+  // toplu indirme listeleri (Ayarlar › Ses)
+  var PAKET = {
+    amme: { ad: 'Cüz 30 + namaz sureleri', liste: function () {
+      var u = [], s;
+      for (s = 78; s <= 114; s++) u = u.concat(sesListe(s));
+      [1, 36, 67].forEach(function (x) { u = u.concat(sesListe(x)); });
+      u.push(A.sesYolu('ayet', '002255'));
+      return tekil(u);
+    } },
+    sure: { ad: 'Tüm sureler (tam)', liste: function () { var u = []; for (var s = 1; s <= 114; s++) u.push(A.sesYolu('sure', s)); return u; } },
+    ayet: { ad: 'Tüm ayetler (ayet ayet)', liste: function () { var u = [A.sesYolu('ayet', '001001')]; KURAN_IDX.forEach(function (r) { for (var a = 1; a <= r[6]; a++) u.push(A.sesYolu('ayet', A.kod(r[0], a))); }); return tekil(u); } }
+  };
+  function tekil(u) { var g = {}, o = []; u.forEach(function (x) { if (!g[x]) { g[x] = 1; o.push(x); } }); return o; }
+  // önbellekteki ses adresleri (bir kez okunur, indirme sürerken güncellenir)
+  var varSet = null;
+  function sesKumesi() {
+    if (varSet) return Promise.resolve(varSet);
+    return caches.open(SES_ONBELLEK).then(function (c) { return c.keys(); }).then(function (k) {
+      varSet = {}; k.forEach(function (r) { varSet[r.url] = 1; }); return varSet;
+    }).catch(function () { varSet = {}; return varSet; });
+  }
+  A.sesSay = function (liste) { return sesKumesi().then(function (v) { var n = 0; liste.forEach(function (u) { if (v[u]) n++; }); return n; }); };
   A.sureIndirildi = function (s) {
     if (!('caches' in window)) return Promise.resolve(false);
-    return caches.open(SES_ONBELLEK).then(function (c) {
-      return Promise.all([c.match(A.sesYolu('sure', s)), c.match(A.sesYolu('ayet', A.kod(s, A.S(s)[6])))]);
-    }).then(function (r) { return !!(r[0] && r[1]); }).catch(function () { return false; });
+    var l = sesListe(s);
+    if (!indirme) varSet = null;
+    return A.sesSay(l).then(function (n) { return n === l.length; });
   };
+  A.sureSesVar = function (s) { return sesKumesi().then(function (v) { return !!v[A.sesYolu('sure', s)]; }); };
+
+  // tek indirme yöneticisi: sayfalar arasında geçince kaybolmaz, yarım kalırsa sonraki açılışta sürdürülebilir
+  var YARIM = 'sgn-indir-yarim';
   var indirme = null;
-  A.indir = function (urller, ilerle) {
-    if (indirme) { A.toast('Bir indirme sürüyor.'); return Promise.resolve(false); }
-    var iptal = false, k = 0, hata = 0, toplam = urller.length;
-    indirme = { iptal: function () { iptal = true; } };
+  A.indirmeDurum = function () { return indirme; };
+  function indirYaz() {
+    var d = indirme;
+    A.$$('[data-indir-yazi]').forEach(function (y) {
+      if (!d) return;
+      y.textContent = d.ad + ': ' + d.k + ' / ' + d.t + (d.h ? ' · ' + d.h + ' hata' : '') + (d.tekrar ? ' · inmeyenler yeniden deneniyor' : '');
+    });
+    A.$$('[data-indir-cubuk]').forEach(function (c) { if (d) c.style.width = (d.t ? d.k / d.t * 100 : 0) + '%'; });
+    A.$$('[data-indir-kutu]').forEach(function (b) { b.classList.toggle('gizli', !d); });
+  }
+  var kilit = null;
+  function ekranAcik(ac) {
+    try {
+      if (ac && 'wakeLock' in navigator && !kilit) navigator.wakeLock.request('screen').then(function (x) { kilit = x; x.addEventListener('release', function () { kilit = null; }); }).catch(function () {});
+      if (!ac && kilit) { kilit.release(); kilit = null; }
+    } catch (err) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && indirme) ekranAcik(true); });
+  A.indir = function (urller, ad, tur) {
+    if (indirme) { A.toast('Önce süren indirme bitsin (' + indirme.ad + ').', 3000); return Promise.resolve(null); }
+    urller = urller.slice();
+    var iptal = false, hatali = [];
+    indirme = { ad: ad || 'İndirme', tur: tur || '', k: 0, t: urller.length, h: 0, bas: Date.now(), iptal: function () { iptal = true; } };
+    if (tur) try { localStorage.setItem(YARIM, tur); } catch (err) {}
     if (navigator.storage && navigator.storage.persist) try { navigator.storage.persist(); } catch (err) {}
-    return caches.open(SES_ONBELLEK).then(function (c) {
-      function isci() {
-        if (iptal || !urller.length) return Promise.resolve();
-        var u = urller.shift();
-        return c.match(u).then(function (var1) {
-          if (var1) return;
-          return fetch(u, { mode: 'cors' }).then(function (r) { if (!r.ok) throw new Error(r.status); return c.put(u, r); });
-        }).catch(function () { hata++; }).then(function () { k++; if (ilerle) ilerle(k, toplam, hata); return isci(); });
+    ekranAcik(true); indirYaz();
+    return Promise.all([caches.open(SES_ONBELLEK), sesKumesi()]).then(function (x) {
+      var c = x[0], v = x[1];
+      function tek(u) {
+        if (v[u]) return Promise.resolve(true);
+        return fetch(u, { mode: 'cors', cache: 'no-store' }).then(function (r) {
+          if (!r.ok || r.status !== 200) throw new Error(r.status);
+          return c.put(u, r);
+        }).then(function () { v[u] = 1; return true; }, function () { return false; });
       }
-      return Promise.all([isci(), isci(), isci(), isci()]);
-    }).then(function () { var ok = !iptal; indirme = null; return { tamam: ok, hata: hata }; }, function () { indirme = null; return { tamam: false, hata: 1 }; });
+      function isci(liste, say) {
+        if (iptal || !liste.length) return Promise.resolve();
+        var u = liste.shift();
+        return tek(u).then(function (ok) {
+          if (say) { indirme.k++; if (!ok) { indirme.h++; hatali.push(u); } }
+          else if (ok) indirme.h--;
+          indirYaz();
+          return isci(liste, say);
+        });
+      }
+      var n = /mp3quran/.test(urller[0] || '') ? 3 : 6;   // büyük dosyalarda daha az paralel
+      var is = []; for (var i = 0; i < n; i++) is.push(isci(urller, true));
+      return Promise.all(is).then(function () {
+        if (iptal || !hatali.length) return;
+        indirme.tekrar = true; indirYaz();                  // inmeyenleri bir kez daha dene
+        var l = hatali.slice(), is2 = []; for (var j = 0; j < 3; j++) is2.push(isci(l, false));
+        return Promise.all(is2);
+      });
+    }).then(function () {
+      var r = { tamam: !iptal, hata: Math.max(0, indirme.h), sure: Date.now() - indirme.bas, ad: indirme.ad };
+      if (r.tamam && !r.hata) try { localStorage.removeItem(YARIM); } catch (err) {}
+      indirme = null; ekranAcik(false); indirYaz();
+      return r;
+    }, function () { indirme = null; ekranAcik(false); indirYaz(); return { tamam: false, hata: 1 }; });
   };
   A.indirIptal = function () { if (indirme) indirme.iptal(); };
   E.sureIndir = function (el) {
-    var s = +el.getAttribute('data-s'), R = A.S(s), u = [A.sesYolu('sure', s), A.sesYolu('ayet', '001001')];
-    for (var a = 1; a <= R[6]; a++) u.push(A.sesYolu('ayet', A.kod(s, a)));
+    var s = +el.getAttribute('data-s'), R = A.S(s);
+    if (A.indirmeDurum()) { A.toast('Önce süren indirme bitsin (' + A.indirmeDurum().ad + ').', 3000); return; }
     el.disabled = true;
-    A.indir(u, function (k, t) { el.innerHTML = ik('indir', 'k') + '%' + Math.round(k / t * 100); }).then(function (r) {
+    var p = A.indir(sesListe(s), R[2] + ' Suresi');
+    var t = setInterval(function () { var d = A.indirmeDurum(); if (d && el.isConnected) el.innerHTML = ik('indir', 'k') + '%' + Math.round(d.k / d.t * 100); }, 400);
+    p.then(function (r) {
+      clearInterval(t);
       el.disabled = false;
-      el.innerHTML = r && r.tamam && !r.hata ? ik('tik', 'k') + 'İndirildi' : ik('indir', 'k') + 'Tekrar dene';
-      A.toast(r && r.tamam && !r.hata ? R[2] + ' çevrimdışı hazır' : 'Bazı dosyalar inmedi.');
+      var ok = r && r.tamam && !r.hata;
+      el.innerHTML = ok ? ik('tik', 'k') + 'İndirildi' : ik('indir', 'k') + 'Tekrar dene';
+      A.toast(ok ? R[2] + ' internetsiz hazır' : (r && r.tamam ? r.hata + ' dosya inmedi. İnternet varken tekrar dene.' : 'Durduruldu.'), 3200);
     });
   };
 
@@ -900,11 +979,12 @@
     else {
       h += '<div class="ayar"><span class="ic">Çevrimdışı hazırlık<small id="cevrimdisi">denetleniyor…</small></span></div>' +
         '<div class="ayar"><span class="ic">Kullanılan alan<small id="alan">hesaplanıyor…</small></span></div>' +
-        '<p class="kucuk" style="margin:8px 0 0">Aşağıdaki indirmeler büyüktür; mobil veri yerine Wi-Fi önerilir.</p>' +
-        '<div class="ayar"><span class="ic">Cüz 30 + namaz sureleri<small>Hızlı başlangıç · yaklaşık 135 MB</small></span><button class="btn kk" data-act="topluIndir" data-v="amme">İndir</button></div>' +
-        '<div class="ayar"><span class="ic">Tüm sureler (tam)<small>114 dosya · yaklaşık 1,7 GB</small></span><button class="btn kk" data-act="topluIndir" data-v="sure">İndir</button></div>' +
-        '<div class="ayar"><span class="ic">Tüm ayetler (ayet ayet)<small>6236 dosya · yaklaşık 1,7 GB</small></span><button class="btn kk" data-act="topluIndir" data-v="ayet">İndir</button></div>' +
-        '<div id="indirDurum" class="gizli" style="margin-top:10px"><div class="satir ara kucuk"><span id="indirYazi"></span><button class="btn kk" data-act="indirDur">Durdur</button></div><div class="ilerleme" style="margin-top:6px"><i id="indirCubuk"></i></div></div>' +
+        '<p class="kucuk" style="margin:8px 0 0">İnternetsiz dinlemek için aşağıdakilerden birini indir. Önerilen: önce <b>Tüm sureler</b> (sure sayfasında “Sure tamamını dinle” internetsiz çalışır). Ayet ayet dinlemek için ayrıca <b>Tüm ayetler</b>. Wi-Fi kullan; indirme sürerken uygulamayı açık tut, ekran kilitlenirse indirme durur. Kaldığı yerden sürer: aynı düğmeye yeniden bas.</p>' +
+        '<div class="ayar"><span class="ic">Cüz 30 + namaz sureleri<small data-paket="amme">yaklaşık 165 MB · denetleniyor…</small></span><button class="btn kk" data-act="topluIndir" data-v="amme" data-pdug="amme">İndir</button></div>' +
+        '<div class="ayar"><span class="ic">Tüm sureler (tam)<small data-paket="sure">114 dosya · yaklaşık 1,7 GB · denetleniyor…</small></span><button class="btn kk" data-act="topluIndir" data-v="sure" data-pdug="sure">İndir</button></div>' +
+        '<div class="ayar"><span class="ic">Tüm ayetler (ayet ayet)<small data-paket="ayet">6236 dosya · yaklaşık 1,7 GB · denetleniyor…</small></span><button class="btn kk" data-act="topluIndir" data-v="ayet" data-pdug="ayet">İndir</button></div>' +
+        '<div data-indir-kutu class="' + (A.indirmeDurum() ? '' : 'gizli') + '" style="margin-top:10px"><div class="satir ara kucuk"><span data-indir-yazi></span><button class="btn kk" data-act="indirDur">Durdur</button></div><div class="ilerleme" style="margin-top:6px"><i data-indir-cubuk></i></div></div>' +
+        '<p class="kucuk" id="indirSonuc" style="margin:6px 0 0"></p>' +
         '<div class="ayar"><span class="ic">İndirilen sesleri sil<small>Kur’an metni ve dua sesleri silinmez</small></span><button class="btn kk" data-act="sesSil">' + ik('cop', 'k') + 'Sil</button></div>';
     }
     h += '</div>';
@@ -928,6 +1008,7 @@
       });
       alanGoster();
       cevrimdisiGoster();
+      paketGoster();
     } };
   };
   // service worker'a sor: uygulama dosyalarının kaçı cihaza indi
@@ -969,28 +1050,43 @@
     if (!A.onayli(el, 'hepsiniSil', 'Son kez: silmek için tekrar dokun')) return;
     A.panelKapat(true); A.sifirla(); A.temaUygula(); A.toast('Sıfırlandı'); A.yenile();
   };
+  // her paket için cihazdaki dosya sayısı; düğme yazısı buna göre (İndir / Devam et / Tamam)
+  function paketGoster() {
+    if (!A.$('[data-paket]')) return;
+    if (!indirme) varSet = null;
+    var yarim = null; try { yarim = localStorage.getItem(YARIM); } catch (err) {}
+    Object.keys(PAKET).forEach(function (k) {
+      var l = PAKET[k].liste();
+      A.sesSay(l).then(function (n) {
+        var s = A.$('[data-paket="' + k + '"]'), b = A.$('[data-pdug="' + k + '"]'); if (!s || !b) return;
+        var boy = k === 'amme' ? 'yaklaşık 165 MB' : 'yaklaşık 1,7 GB';
+        if (n >= l.length) { s.textContent = 'Tamamı cihazda (' + l.length + ' dosya) · internetsiz çalışır'; b.innerHTML = ik('tik', 'k') + 'Tamam'; return; }
+        s.textContent = (n ? n + ' / ' + l.length + ' dosya cihazda · ' : l.length + ' dosya · ') + boy;
+        b.textContent = n || yarim === k ? 'Devam et' : 'İndir';
+      });
+    });
+  }
   E.topluIndir = function (el) {
-    var v = el.getAttribute('data-v'), u = [];
-    if (v === 'sure') for (var s = 1; s <= 114; s++) u.push(A.sesYolu('sure', s));
-    else if (v === 'ayet') KURAN_IDX.forEach(function (r) { for (var a = 1; a <= r[6]; a++) u.push(A.sesYolu('ayet', A.kod(r[0], a))); });
-    else { for (var x = 78; x <= 114; x++) u.push(A.sesYolu('sure', x)); [1, 36, 67].forEach(function (y) { u.push(A.sesYolu('sure', y)); }); KURAN_IDX.slice(77).concat([KURAN_IDX[0]]).forEach(function (r) { for (var a = 1; a <= r[6]; a++) u.push(A.sesYolu('ayet', A.kod(r[0], a))); }); u.push(A.sesYolu('ayet', '002255')); }
-    var d = A.$('#indirDurum'); d.classList.remove('gizli');
-    var bas = Date.now();
-    A.indir(u, function (k, t, h) {
-      var y = A.$('#indirYazi'), c = A.$('#indirCubuk');
-      if (y) y.textContent = k + ' / ' + t + (h ? ' · ' + h + ' hata' : '');
-      if (c) c.style.width = (k / t * 100) + '%';
-      if (k % 25 === 0) alanGoster();
-    }).then(function (r) {
-      alanGoster();
-      if (!r) return;
-      var y = A.$('#indirYazi'); if (y) y.textContent = r.tamam ? (r.hata ? 'Bitti · ' + r.hata + ' dosya inmedi (tekrar dene)' : 'Bitti · ' + Math.round((Date.now() - bas) / 60000) + ' dk') : 'Durduruldu';
+    var v = el.getAttribute('data-v'), p = PAKET[v]; if (!p) return;
+    if (A.indirmeDurum()) { A.toast('Önce süren indirme bitsin (' + A.indirmeDurum().ad + ').', 3000); return; }
+    var l = p.liste(), sonuc = A.$('#indirSonuc'); if (sonuc) sonuc.textContent = '';
+    A.sesSay(l).then(function (n) {
+      if (n >= l.length) { A.toast('Bu paket zaten cihazda.'); return; }
+      var al = setInterval(alanGoster, 5000);
+      A.indir(l, p.ad, v).then(function (r) {
+        clearInterval(al); alanGoster(); paketGoster();
+        if (!r) return;
+        var m = r.tamam ? (r.hata ? r.ad + ': ' + r.hata + ' dosya inmedi. İnternet varken “Devam et”e bas.' : r.ad + ' bitti (' + Math.max(1, Math.round(r.sure / 60000)) + ' dk). Artık internetsiz çalışır.') : r.ad + ' durduruldu. “Devam et” ile kaldığı yerden sürer.';
+        var x = A.$('#indirSonuc'); if (x) x.textContent = m;
+        A.toast(m, 3500);
+      });
     });
   };
   E.indirDur = function () { A.indirIptal(); };
   E.sesSil = function (el) {
     if (!A.onayli(el, 'sesSil', 'Emin misin?')) return;
-    caches.delete(SES_ONBELLEK).then(function () { A.toast('İndirilen sesler silindi'); A.yenile(); });
+    if (A.indirmeDurum()) A.indirIptal();
+    caches.delete(SES_ONBELLEK).then(function () { varSet = null; try { localStorage.removeItem(YARIM); } catch (err) {} A.toast('İndirilen sesler silindi'); A.yenile(); });
   };
 
   /* =====================================================================
