@@ -1,2 +1,3 @@
 /* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[109]=["Dis: «O vous les infidèles!","Je n'adore pas ce que vous adorez.","Et vous n'êtes pas adorateurs de ce que j'adore.","Je ne suis pas adorateur de ce que vous adorez.","Et vous n'êtes pas adorateurs de ce que j'adore.","A vous votre religion, et à moi ma religion»."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[109]=["Qul ya ayyuha alkafiroona","La aAAbudu ma taAAbudoona","Wala antum AAabidoona ma aAAbudu","Wala ana AAabidun ma AAabadtum","Wala antum AAabidoona ma aAAbudu","Lakum deenukum waliya deeni"];

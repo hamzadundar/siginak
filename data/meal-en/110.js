@@ -1,2 +1,3 @@
 /* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[110]=["When the victory of Allah has come and the conquest,","And you see the people entering into the religion of Allah in multitudes,","Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[110]=["Itha jaa nasru Allahi waalfathu","Waraayta alnnasa yadkhuloona fee deeni Allahi afwajan","Fasabbih bihamdi rabbika waistaghfirhu innahu kana tawwaban"];

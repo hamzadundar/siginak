@@ -66,8 +66,8 @@
     if (!m) return yukle(src);
     var n = +m[1];
     return Promise.all([yukle(src), yukle('data/meal-' + dil + '/' + m[1] + '.js').catch(function () {})]).then(function () {
-      var v = window.__SURE[n], t = window.__MEAL && window.__MEAL[n];
-      if (v && t && !v.__dil) { for (var k = 0; k < v.length; k++) if (t[k]) v[k][2] = t[k]; v.__dil = dil; }
+      var v = window.__SURE[n], t = window.__MEAL && window.__MEAL[n], o = window.__OKU && window.__OKU[n];
+      if (v && t && !v.__dil) { for (var k = 0; k < v.length; k++) { if (t[k]) v[k][2] = t[k]; if (o && o[k]) v[k][1] = o[k]; } v.__dil = dil; }
     });
   };
 
@@ -87,6 +87,7 @@
     var H = 'A-Za-z0-9çğıöşüÇĞİÖŞÜâîûÂÎÛ’\'';
     RX = new RegExp('(^|[^' + H + '])(' + P.a.map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=[^' + H + ']|$)|([0-9]+)', 'g');
     if (window.SECME && P.s) for (var k in P.s) if (SECME[k]) SECME[k][2] = P.s[k];
+    if (window.SECME && P.o) for (var q in P.o) if (SECME[q]) SECME[q][1] = P.o[q];   // okunuş: İngilizce yazım
     if (window.SIGINAK && P.y) SIGINAK.ayetler.forEach(function (a, i) { if (P.y[i]) a.tr = P.y[i]; });
     return true;
   }

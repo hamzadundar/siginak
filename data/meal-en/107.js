@@ -1,2 +1,3 @@
 /* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[107]=["Have you seen the one who denies the Recompense?","For that is the one who drives away the orphan","And does not encourage the feeding of the poor.","So woe to those who pray","[But] who are heedless of their prayer -","Those who make show [of their deeds]","And withhold [simple] assistance."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[107]=["Araayta allathee yukaththibu bialddeeni","Fathalika allathee yaduAAAAu alyateema","Wala yahuddu AAala taAAami almiskeeni","Fawaylun lilmusalleena","Allatheena hum AAan salatihim sahoona","Allatheena hum yuraoona","WayamnaAAoona almaAAoona"];

@@ -1,2 +1,3 @@
 /* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[103]=["By time,","Indeed, mankind is in loss,","Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[103]=["WaalAAasri","Inna alinsana lafee khusrin","Illa allatheena amanoo waAAamiloo alssalihati watawasaw bialhaqqi watawasaw bialssabri"];

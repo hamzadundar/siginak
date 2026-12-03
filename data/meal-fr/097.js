@@ -1,2 +1,3 @@
 /* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[97]=["Nous l'avons certes, fait descendre (le Coran) pendant la nuit d'Al-Qadr.","Et qui te dira ce qu'est la nuit d'Al-Qadr?","La nuit d'Al-Qadr est meilleure que mille mois.","Durant celle-ci descendent les Anges ainsi que l'Esprit, par permission de leur Seigneur pour tout ordre.","Elle est paix et salut jusqu'à l'apparition de l'aube."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[97]=["Inna anzalnahu fee laylati alqadri","Wama adraka ma laylatu alqadri","Laylatu alqadri khayrun min alfi shahrin","Tanazzalu almalaikatu waalrroohu feeha biithni rabbihim min kulli amrin","Salamun hiya hatta matlaAAi alfajri"];

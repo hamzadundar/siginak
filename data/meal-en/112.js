@@ -1,2 +1,3 @@
 /* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[112]=["Say, \"He is Allah, [who is] One,","Allah, the Eternal Refuge.","He neither begets nor is born,","Nor is there to Him any equivalent.\""];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[112]=["Qul huwa Allahu ahadun","Allahu alssamadu","Lam yalid walam yooladu","Walam yakun lahu kufuwan ahadun"];

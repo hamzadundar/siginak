@@ -1,2 +1,3 @@
 /* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[113]=["Say, \"I seek refuge in the Lord of daybreak","From the evil of that which He created","And from the evil of darkness when it settles","And from the evil of the blowers in knots","And from the evil of an envier when he envies.\""];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[113]=["Qul aAAoothu birabbi alfalaqi","Min sharri ma khalaqa","Wamin sharri ghasiqin itha waqaba","Wamin sharri alnnaffathati fee alAAuqadi","Wamin sharri hasidin itha hasada"];

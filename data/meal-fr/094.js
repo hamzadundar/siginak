@@ -1,2 +1,3 @@
 /* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[94]=["N'avons-Nous pas ouvert pour toi ta poitrine?","Et ne t'avons-Nous pas déchargé du fardeau","qui accablait ton dos?","Et exalté pour toi ta renommée?","A côté de la difficulté est, certes, une facilité!","A côté de la difficulté est, certes, une facilité!","Quand tu te libères, donc, lève-toi,","et à ton Seigneur aspire."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[94]=["Alam nashrah laka sadraka","WawadaAAna AAanka wizraka","Allathee anqada thahraka","WarafaAAna laka thikraka","Fainna maAAa alAAusri yusran","Inna maAAa alAAusri yusran","Faitha faraghta fainsab","Waila rabbika fairghab"];

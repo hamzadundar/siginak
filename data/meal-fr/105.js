@@ -1,2 +1,3 @@
 /* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[105]=["N'as-tu pas vu comment ton Seigneur a agi envers les gens de l'Eléphant?","N'a-t-Il pas rendu leur ruse complètement vaine?","et envoyé sur eux des oiseaux par volées","qui leur lançaient des pierres d'argile?","Et Il les a rendus semblables à une paille mâchée."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[105]=["Alam tara kayfa faAAala rabbuka biashabi alfeeli","Alam yajAAal kaydahum fee tadleelin","Waarsala AAalayhim tayran ababeela","Tarmeehim bihijaratin min sijjeelin","FajaAAalahum kaAAasfin makoolin"];

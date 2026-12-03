@@ -1,2 +1,3 @@
 /* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[105]=["Have you not considered, [O Muhammad], how your Lord dealt with the companions of the elephant?","Did He not make their plan into misguidance?","And He sent against them birds in flocks,","Striking them with stones of hard clay,","And He made them like eaten straw."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[105]=["Alam tara kayfa faAAala rabbuka biashabi alfeeli","Alam yajAAal kaydahum fee tadleelin","Waarsala AAalayhim tayran ababeela","Tarmeehim bihijaratin min sijjeelin","FajaAAalahum kaAAasfin makoolin"];

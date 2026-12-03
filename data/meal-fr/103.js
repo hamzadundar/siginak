@@ -1,2 +1,3 @@
 /* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[103]=["Par le Temps!","L'homme est certes, en perdition,","sauf ceux qui croient et accomplissent les bonnes œuvres, s'enjoignent mutuellement la vérité et s'enjoignent mutuellement l'endurance."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[103]=["WaalAAasri","Inna alinsana lafee khusrin","Illa allatheena amanoo waAAamiloo alssalihati watawasaw bialhaqqi watawasaw bialssabri"];

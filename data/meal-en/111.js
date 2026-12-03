@@ -1,2 +1,3 @@
 /* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[111]=["May the hands of Abu Lahab be ruined, and ruined is he.","His wealth will not avail him or that which he gained.","He will [enter to] burn in a Fire of [blazing] flame","And his wife [as well] - the carrier of firewood.","Around her neck is a rope of [twisted] fiber."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[111]=["Tabbat yada abee lahabin watabba","Ma aghna AAanhu maluhu wama kasaba","Sayasla naran thata lahabin","Waimraatuhu hammalata alhatabi","Fee jeediha hablun min masadin"];

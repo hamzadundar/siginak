@@ -1,2 +1,3 @@
 /* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[109]=["Say, \"O disbelievers,","I do not worship what you worship.","Nor are you worshippers of what I worship.","Nor will I be a worshipper of what you worship.","Nor will you be worshippers of what I worship.","For you is your religion, and for me is my religion.\""];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[109]=["Qul ya ayyuha alkafiroona","La aAAbudu ma taAAbudoona","Wala antum AAabidoona ma aAAbudu","Wala ana AAabidun ma AAabadtum","Wala antum AAabidoona ma aAAbudu","Lakum deenukum waliya deeni"];

@@ -1,2 +1,3 @@
 /* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[106]=["For the accustomed security of the Quraysh -","Their accustomed security [in] the caravan of winter and summer -","Let them worship the Lord of this House,","Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[106]=["Lieelafi qurayshin","Eelafihim rihlata alshshitai waalssayfi","FalyaAAbudoo rabba hatha albayti","Allathee atAAamahum min jooAAin waamanahum min khawfin"];

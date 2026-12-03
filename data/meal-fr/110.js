@@ -1,2 +1,3 @@
 /* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[110]=["Lorsque vient le secours d'Allah ainsi que la victoire,","et que tu vois les gens entrer en foule dans la religion d'Allah,","alors, par la louange, célèbre la gloire de ton Seigneur et implore Son pardon. Car c'est Lui le grand Accueillant au repentir."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[110]=["Itha jaa nasru Allahi waalfathu","Waraayta alnnasa yadkhuloona fee deeni Allahi afwajan","Fasabbih bihamdi rabbika waistaghfirhu innahu kana tawwaban"];

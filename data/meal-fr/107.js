@@ -1,2 +1,3 @@
 /* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[107]=["Vois-tu celui qui traite de mensonge la Rétribution?","C'est bien lui qui repousse l'orphelin,","et qui n'encourage point à nourrir le pauvre.","Malheur donc, à ceux qui prient","tout en négligeant (et retardant) leur Salât,","qui sont pleins d'ostentation,","et refusent l'ustensile (à celui qui en a besoin)."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[107]=["Araayta allathee yukaththibu bialddeeni","Fathalika allathee yaduAAAAu alyateema","Wala yahuddu AAala taAAami almiskeeni","Fawaylun lilmusalleena","Allatheena hum AAan salatihim sahoona","Allatheena hum yuraoona","WayamnaAAoona almaAAoona"];

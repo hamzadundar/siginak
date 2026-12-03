@@ -1,2 +1,3 @@
 /* Saheeh International — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[108]=["Indeed, We have granted you, [O Muhammad], al-Kawthar.","So pray to your Lord and sacrifice [to Him alone].","Indeed, your enemy is the one cut off."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[108]=["Inna aAAtaynaka alkawthara","Fasalli lirabbika wainhar","Inna shaniaka huwa alabtaru"];

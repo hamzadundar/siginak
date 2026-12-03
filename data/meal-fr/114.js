@@ -1,2 +1,3 @@
 /* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[114]=["Dis: «Je cherche protection auprès du Seigneur des hommes.","Le Souverain des hommes,","Dieu des hommes,","contre le mal du mauvais conseiller, furtif,","qui souffle le mal dans les poitrines des hommes,","qu'il (le conseiller) soit un djinn, ou un être humain»."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[114]=["Qul aAAoothu birabbi alnnasi","Maliki alnnasi","Ilahi alnnasi","Min sharri alwaswasi alkhannasi","Allathee yuwaswisu fee sudoori alnnasi","Mina aljinnati wa alnnasm"];

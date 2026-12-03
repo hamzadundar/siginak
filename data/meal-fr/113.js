@@ -1,2 +1,3 @@
 /* Muhammad Hamidullah — Tanzil.net (tanzil.net/trans/), used with attribution. */
 (window.__MEAL=window.__MEAL||{})[113]=["Dis: «Je cherche protection auprès du Seigneur de l'aube naissante,","contre le mal des êtres qu'Il a créés,","contre le mal de l'obscurité quand elle s'approfondit,","contre le mal de celles qui soufflent [les sorcières] sur les nœuds,","et contre le mal de l'envieux quand il envie»."];
+/* Transliteration — Tanzil.net */ (window.__OKU=window.__OKU||{})[113]=["Qul aAAoothu birabbi alfalaqi","Min sharri ma khalaqa","Wamin sharri ghasiqin itha waqaba","Wamin sharri alnnaffathati fee alAAuqadi","Wamin sharri hasidin itha hasada"];
