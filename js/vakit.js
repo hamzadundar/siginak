@@ -41,6 +41,17 @@
     imsakAci: 18, yatsiAci: 17, asrKat: 1, ufuk: 0.833, tekAn: 0,
     temkin: { imsak: 0, gunes: -7, ogle: 5, ikindi: 4, aksam: 7, yatsi: 0 }
   };
+  // Uluslararası hesap yöntemleri (yayımlanmış açılar; PrayTimes.org ile aynı tanımlar). Diyanet dışındakiler temkinsiz,
+  // her vakit kendi anındaki güneş konumuyla (tekAn:null) hesaplanır. asrKat ayrıca seçilir (1 Şafii/cumhur, 2 Hanefi).
+  var SIFIR = { imsak: 0, gunes: 0, ogle: 0, ikindi: 0, aksam: 0, yatsi: 0 };
+  var YONTEM = {
+    diyanet: {},
+    mwl: { imsakAci: 18, yatsiAci: 17, tekAn: null, temkin: SIFIR },
+    isna: { imsakAci: 15, yatsiAci: 15, tekAn: null, temkin: SIFIR },
+    misir: { imsakAci: 19.5, yatsiAci: 17.5, tekAn: null, temkin: SIFIR },
+    mekke: { imsakAci: 18.5, yatsiAci: 0, yatsiDk: 90, tekAn: null, temkin: SIFIR },
+    karaci: { imsakAci: 18, yatsiAci: 18, tekAn: null, temkin: SIFIR }
+  };
   var SIRA = ['imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi'];
   var ETIKET = { imsak: 'İmsak', gunes: 'Güneş', ogle: 'Öğle', ikindi: 'İkindi', aksam: 'Akşam', yatsi: 'Yatsı' };
 
@@ -124,9 +135,10 @@
     }
     var gece = 24 - (ham.aksam - ham.gunes);
     var imsakSinir = ham.gunes - gece * A.imsakAci / 60;
-    var yatsiSinir = ham.aksam + gece * A.yatsiAci / 60;
+    var yatsiSinir = ham.aksam + gece * (A.yatsiAci || 18) / 60;
     if (isNaN(ham.imsak) || ham.imsak < imsakSinir) ham.imsak = imsakSinir;
-    if (isNaN(ham.yatsi) || ham.yatsi > yatsiSinir) ham.yatsi = yatsiSinir;
+    if (A.yatsiDk) ham.yatsi = ham.aksam + A.yatsiDk / 60;          // Ümmü'l-Kura: akşamdan sabit dakika sonra
+    else if (isNaN(ham.yatsi) || ham.yatsi > yatsiSinir) ham.yatsi = yatsiSinir;
 
     var sonuc = { tarih: {}, ham: {}, kutup: kutup };
     var utc0 = Date.UTC(y, m - 1, d);
@@ -165,5 +177,5 @@
     return Math.round(fix(b, 360) * 10) / 10;
   }
 
-  g.VAKIT = { hesapla: hesapla, sonraki: sonraki, kible: kible, ayar: AYAR, sira: SIRA, etiket: ETIKET };
+  g.VAKIT = { hesapla: hesapla, sonraki: sonraki, kible: kible, ayar: AYAR, yontem: YONTEM, sira: SIRA, etiket: ETIKET };
 })(typeof window !== 'undefined' ? window : this);

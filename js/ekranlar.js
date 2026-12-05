@@ -974,7 +974,8 @@
     h += '<div class="kart"><h2>Namaz</h2>' +
       '<div class="ayar"><span class="ic">Şehir<small>' + e(A.sehirAd(s)) + '</small></span><button class="btn kk" data-act="sehirSec">' + (s ? 'Değiştir' : 'Seç') + '</button></div>' +
       '<div class="ayar"><span class="ic">Namaz hocası<small>Kadın/erkek farkları</small></span><div class="bolum" role="group" aria-label="Cinsiyet"><button data-act="cins" data-v="e" class="' + (a.cinsiyet !== 'k' ? 'secili' : '') + '">Erkek</button><button data-act="cins" data-v="k" class="' + (a.cinsiyet === 'k' ? 'secili' : '') + '">Kadın</button></div></div>' +
-      '<p class="kucuk" style="margin:8px 0 0">Vakitler Diyanet yöntemiyle cihazda hesaplanır; internet gerekmez.</p></div>';
+      '<div class="ayar"><span class="ic">Hesap yöntemi<small>' + e(A.yontemAd()) + (a.asrHanefi ? ' · Hanefi ikindi' : '') + '</small></span><button class="btn kk" data-act="yontemSec">Değiştir</button></div>' +
+      '<p class="kucuk" style="margin:8px 0 0">Vakitler cihazda hesaplanır; internet gerekmez.</p></div>';
     h += '<div class="kart"><h2>Ses</h2>';
     if (A.yerel) h += '<p class="alt-yazi" style="margin:0">Tüm tilavetler bu cihazda. İnternet gerekmez.</p>';
     else if (!('caches' in window)) h += '<p class="alt-yazi" style="margin:0">Bu tarayıcı çevrimdışı ses kaydını desteklemiyor.</p>';

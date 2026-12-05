@@ -281,7 +281,19 @@
     return SEHIR_OFSET(s, t);
   };
   // Diyanet'in o ülke için kullandığı ayar (ör. yatsı 16°; sehirler.js'de 2026 tablolarıyla doğrulandı)
-  A.vakitAyar = function (s) { return s && s.ya ? { yatsiAci: s.ya } : undefined; };
+  // Hesap yöntemi (ayar.vakitYontem, varsayılan Diyanet) + ikindi (ayar.asrHanefi: gölge 2 boy)
+  A.YONTEMLER = [['diyanet', 'Diyanet (Türkiye)'], ['mwl', 'Müslüman Dünya Birliği'], ['mekke', 'Ümmü’l-Kura (Mekke)'],
+    ['misir', 'Mısır Genel Ölçme Kurumu'], ['karaci', 'Karaçi İslami İlimler Üniversitesi'], ['isna', 'ISNA (Kuzey Amerika)']];
+  A.yontem = function () { var y = A.D && A.D.ayar && A.D.ayar.vakitYontem; return (y && VAKIT.yontem[y]) ? y : 'diyanet'; };
+  A.vakitAyar = function (s) {
+    var y = A.yontem(), o = {}, k, m = VAKIT.yontem[y];
+    if (y === 'diyanet') { if (s && s.ya) o.yatsiAci = s.ya; }
+    else for (k in m) o[k] = m[k];
+    if (A.D && A.D.ayar && A.D.ayar.asrHanefi) o.asrKat = 2;
+    for (k in o) return o;
+    return undefined;
+  };
+  A.yontemAd = function () { var y = A.yontem(); for (var i = 0; i < A.YONTEMLER.length; i++) if (A.YONTEMLER[i][0] === y) return A.YONTEMLER[i][1]; return ''; };
   var cihazTz = '';
   try { cihazTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) {}
   // t anında şehrin kendi takvim günü ('YYYY-AA-GG'); cihaz başka saat dilimindeyse de doğru gün

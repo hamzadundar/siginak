@@ -44,7 +44,10 @@
     h += '<div class="tablo-sar" id="tabloSar"><table class="ay-tablo"><thead><tr><th>Gün</th>' + VAKIT.sira.map(function (k) { return '<th>' + VAKIT.etiket[k] + '</th>'; }).join('') + '</tr></thead><tbody>' + satir + '</tbody></table></div>';
     if (yzVar) h += '<div class="uyari vk-uyari" style="margin-top:10px">“!” işaretli günler yaz dönemi, yüksek enlem: Diyanet bu günlerde imsak ve yatsıyı farklı bir yöntemle belirler. Bu günlerde imsak ve yatsı için Diyanet takvimini esas al.' +
       (s.di ? ' <a href="https://namazvakitleri.diyanet.gov.tr/tr-TR/' + e(s.di) + '" target="_blank" rel="noopener noreferrer">Diyanet takvimi ›</a>' : '') + '</div>';
-    h += '<p class="kucuk">Diyanet yöntemi (imsak 18°, yatsı ' + ((A.vakitAyar(s) || {}).yatsiAci || 17) + '°, temkinli). ' +
+    var dy = A.yontem() === 'diyanet';
+    h += '<div class="ayar"><span class="ic">Hesap yöntemi<small>' + e(A.yontemAd()) + ' · ' + (A.D.ayar.asrHanefi ? 'İkindi: Hanefi' : 'İkindi: Şafii/cumhur') + '</small></span><button class="btn kk" data-act="yontemSec">Değiştir</button></div>';
+    if (!dy) h += '<p class="kucuk">Seçtiğin yöntemin açılarıyla, konuma göre cihazda hesaplanır. Bölgendeki caminin takvimiyle birkaç dakika fark olabilir.</p>';
+    else h += '<p class="kucuk">Diyanet yöntemi (imsak 18°, yatsı ' + ((A.vakitAyar(s) || {}).yatsiAci || 17) + '°, temkinli). ' +
       (s.u === 'TR' ? 'Resmî takvimle en çok 1 dk fark olabilir.' : s.u === 'D' ? 'Bu şehir Diyanet 2026 takvimiyle gün gün karşılaştırıldı; uyarı olmayan günlerde fark en çok 1 dk.' :
         s.disNot ? 'Konuma göre hesaplanır; kesin vakit için Diyanet takvimine bak.' : 'Konuma göre hesaplanır; ilçe takvimiyle 1–2 dk fark olabilir.') + '</p>';
     return { t: 'Namaz vakitleri', h: h, sonra: function () {
@@ -52,6 +55,18 @@
       A.vakitDongu(false);
     } };
   }
+  /* ---------- hesap yöntemi ---------- */
+  E.yontemSec = function () {
+    var y = A.yontem(), a = A.D.ayar;
+    A.panel('Hesap yöntemi', '<p class="alt-yazi" style="margin:0 0 10px">Ülkendeki camilerin kullandığı yöntemi seç. Hepsi cihazda hesaplanır, internet gerekmez.</p>' +
+      '<div class="liste">' + A.YONTEMLER.map(function (x) {
+        return '<button data-act="yontemTamam" data-v="' + x[0] + '"><span class="ic"><span class="b1">' + e(x[1]) + '</span></span>' + (x[0] === y ? ik('tik', 'k') : '') + '</button>';
+      }).join('') + '</div>' +
+      '<div class="ayar" style="margin-top:12px"><span class="ic">İkindi vakti<small>Hanefi: gölge iki boy (ikindi-i sani)</small></span><div class="bolum" role="group" aria-label="İkindi vakti">' +
+      '<button data-act="asrSec" data-v="0" class="' + (!a.asrHanefi ? 'secili' : '') + '">Şafii/cumhur</button><button data-act="asrSec" data-v="1" class="' + (a.asrHanefi ? 'secili' : '') + '">Hanefi</button></div></div>');
+  };
+  E.yontemTamam = function (el) { A.D.ayar.vakitYontem = el.getAttribute('data-v'); A.kaydet(true); A.panelKapat(true); A.toast(A.yontemAd(), 1400); A.yenile(); };
+  E.asrSec = function (el) { A.D.ayar.asrHanefi = el.getAttribute('data-v') === '1'; A.kaydet(true); A.panelKapat(true); A.yenile(); };
   E.ayKay = function (el) { ayKay += +el.getAttribute('data-v'); A.yenile(); };
 
   /* ---------- şehir seçimi ---------- */
