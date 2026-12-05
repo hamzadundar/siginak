@@ -1,6 +1,5 @@
 # Cloudflare Pages başlıkları (app/ site kökü). Bu dosya yayınlanmaz, yalnız sunucu ayarıdır.
 /*
-  X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
 
