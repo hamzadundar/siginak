@@ -426,3 +426,6 @@ ol.madde li small,ul.madde li small{display:block;color:var(--sis);font-size:13p
 html[data-yeni] .konu,html[data-yeni] .dua-kart .an,html[data-yeni] .esma-an{display:none}
 .dil-not{border-inline-start:3px solid var(--altin2)}
 html[data-yeni="ar"] .dua-kart .ok{display:none}
+.bolum.dil-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));overflow:visible;border:0;gap:6px}
+.bolum.dil-liste button{border:1px solid var(--kenar);border-radius:10px;padding:6px 10px;line-height:1.25}
+html[data-yeni] .zikir-alan .z-ok{display:none}

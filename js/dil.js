@@ -1,20 +1,31 @@
-/* Sığınak · dil (Türkçe / English / Français / العربية / Bahasa Indonesia / اردو / বাংলা). Arayüz Türkçe yazılır; EN/FR'de her çizimden sonra
+/* Sığınak · dil (Türkçe, English, Français ve BILGI tablosundaki diğer diller). Arayüz Türkçe yazılır; EN/FR'de her çizimden sonra
  * metinler cihazdaki sözlükle (data/dil-xx.js) çevrilir. Kur'an meali Tanzil'den (Saheeh International,
  * Hamidullah). Hiçbir yere istek göndermez; seçim yalnız bu cihazda tutulur. */
 (function () {
   'use strict';
   var A = window.A, V = A.V, E = A.EYLEM;
-  var ANAHTAR = 'sgn-dil', DILLER = ['tr', 'en', 'fr', 'ar', 'id', 'ur', 'bn'];
-  // Yeni diller: yalnız arayüz çevrilir. Dinî açıklamalar Türkçe kalır (âlim kontrolü olmadan çevrilmez).
-  var YENI = { ar: 1, id: 1, ur: 1, bn: 1 }, RTL = { ar: 1, ur: 1 };
+  // [kendi adı, tarih yerel ayarı, sağdan sola mı, Hicri yıl eki, pusula harfleri K D G B]
+  var BILGI = {
+    tr: ['Türkçe', 'tr-TR'], en: ['English', 'en-GB', 0, ' AH', 'NESW'], fr: ['Français', 'fr-FR', 0, ' AH', 'NESO'],
+    ar: ['العربية', 'ar', 1, ' هـ', 'شقجغ'], id: ['Bahasa Indonesia', 'id-ID', 0, ' H', 'UTSB'], ur: ['اردو', 'ur-PK', 1, ' ھ'],
+    bn: ['বাংলা', 'bn-BD', 0, ' হি.', ['উ', 'পূ', 'দ', 'প']], ms: ['Bahasa Melayu', 'ms-MY', 0, ' H', 'UTSB'],
+    ru: ['Русский', 'ru-RU', 0, ' г. х.', 'СВЮЗ'], de: ['Deutsch', 'de-DE', 0, ' n. H.', 'NOSW'], es: ['Español', 'es-ES', 0, ' H', 'NESO'],
+    pt: ['Português', 'pt-BR', 0, ' H', 'NLSO'], bs: ['Bosanski', 'bs-BA', 0, ' h.', 'SIJZ'], sq: ['Shqip', 'sq-AL', 0, ' h.', 'VLJP'],
+    az: ['Azərbaycanca', 'az-AZ', 0, ' h.'], uz: ['Oʻzbekcha', 'uz-UZ', 0, ' h.']
+  };
+  var ANAHTAR = 'sgn-dil', DILLER = Object.keys(BILGI);
+  // Yeni diller (tr/en/fr dışındakiler): yalnız arayüz çevrilir. Dinî açıklamalar Türkçe kalır (âlim kontrolü olmadan çevrilmez).
+  var YENI = {}, RTL = {};
+  DILLER.forEach(function (k) { if (!/^(tr|en|fr)$/.test(k)) YENI[k] = 1; if (BILGI[k][2]) RTL[k] = 1; });
   var dil = null;
   try { dil = localStorage.getItem(ANAHTAR); } catch (err) {}
   if (DILLER.indexOf(dil) < 0) {
     var l = ((navigator.languages && navigator.languages[0]) || navigator.language || 'tr').toLowerCase();
-    dil = /^tr/.test(l) ? 'tr' : /^fr/.test(l) ? 'fr' : /^ar/.test(l) ? 'ar' : /^(id|in)\b/.test(l) ? 'id' : /^ur/.test(l) ? 'ur' : /^bn/.test(l) ? 'bn' : 'en';
+    var k = l.slice(0, 2) === 'in' ? 'id' : l.slice(0, 2);
+    dil = DILLER.indexOf(k) >= 0 ? k : 'en';
   }
   A.dil = dil;
-  var YER = { tr: 'tr-TR', en: 'en-GB', fr: 'fr-FR', ar: 'ar', id: 'id-ID', ur: 'ur-PK', bn: 'bn-BD' }[dil];
+  var YER = BILGI[dil][1];
   var RAKAM = { numberingSystem: 'latn' };   // saatler Latin rakamla yazılıyor; tarihler de öyle olsun
   function ops(o) { for (var k in RAKAM) o[k] = RAKAM[k]; return o; }
 
@@ -27,8 +38,8 @@
   var ayarlar = V.ayarlar;
   V.ayarlar = function (p) {
     var r = ayarlar(p);
-    r.h = '<div class="kart" translate="no"><h2>Dil · Language · اللغة</h2><div class="bolum" role="group" aria-label="Dil · Language · اللغة">' +
-      [['tr', 'Türkçe'], ['en', 'English'], ['fr', 'Français'], ['ar', 'العربية'], ['id', 'Bahasa Indonesia'], ['ur', 'اردو'], ['bn', 'বাংলা']].map(function (x) {
+    r.h = '<div class="kart" translate="no"><h2>Dil · Language · اللغة</h2><div class="bolum dil-liste" role="group" aria-label="Dil · Language · اللغة">' +
+      DILLER.map(function (k) { return [k, BILGI[k][0]]; }).map(function (x) {
         return '<button data-act="dil" data-v="' + x[0] + '" lang="' + x[0] + '"' + (RTL[x[0]] ? ' dir="rtl"' : '') + ' class="' + (dil === x[0] ? 'secili' : '') + '">' + x[1] + '</button>';
       }).join('') + '</div></div>' + r.h;
     return r;
@@ -59,7 +70,7 @@
     try {
       var p = new Intl.DateTimeFormat(YER, ops({ calendar: 'islamic-umalqura', day: 'numeric', month: 'long', year: 'numeric' })).formatToParts(t), o = {};
       p.forEach(function (x) { o[x.type] = x.value; });
-      return o.day && o.month && o.year ? o.day + ' ' + o.month + ' ' + o.year.replace(/\D+$/, '') + ({ ar: ' هـ', ur: ' ھ', id: ' H', bn: ' হি.' }[dil] || ' AH') : '';
+      return o.day && o.month && o.year ? o.day + ' ' + o.month + ' ' + o.year.replace(/\D+$/, '') + (BILGI[dil][3] || ' AH') : '';
     } catch (err) { return ''; }
   };
 
@@ -86,6 +97,10 @@
     ur: 'Sığınak: قرآن، نماز کے اوقات، قبلہ، ذکر اور دعائیں۔ مفت، بغیر اشتہار، انٹرنیٹ کے بغیر چلتا ہے۔',
     bn: 'Sığınak: কুরআন, নামাজের সময়, কিবলা, জিকির ও দোয়া। বিনামূল্যে, বিজ্ঞাপন নেই, অফলাইনে চলে।'
   }[dil];
+  var metinAl = function () {
+    return METIN || ((window.DIL || {}).d || {})['Sığınak: Kur’an, namaz vakitleri, kıble, zikir ve dualar. Ücretsiz, reklamsız, internetsiz çalışır.'] ||
+      'Sığınak: Qur’an, prayer times, qibla, dhikr and duas. Free, no ads, works offline.';
+  };
 
   /* ---------- yeni dillerde dinî açıklama bölümleri: Türkçe kalır, başta not ---------- */
   if (YENI[dil]) {
@@ -98,8 +113,8 @@
     sar('namaz', function (p) { return /^(hoca|ozel|abdest|rekat|bilgi)$/.test(p[0] || ''); });
     sar('zikir', function (p) { return p[0] === 'tesbihat'; });
   }
-  E.paylas = function () { A.paylas({ title: 'Sığınak', text: METIN, url: A.LINK }); };
-  E.whatsapp = function () { window.open('https://wa.me/?text=' + encodeURIComponent(METIN + '\n' + A.LINK), '_blank', 'noopener'); };
+  E.paylas = function () { A.paylas({ title: 'Sığınak', text: metinAl(), url: A.LINK }); };
+  E.whatsapp = function () { window.open('https://wa.me/?text=' + encodeURIComponent(metinAl() + '\n' + A.LINK), '_blank', 'noopener'); };
 
   /* ---------- sözlük ---------- */
   var D = {}, N = {}, RX = null, HARF = /[A-Za-zçğıöşüÇĞİÖŞÜâîû]{2}/;
@@ -147,8 +162,7 @@
     return false;
   }
   var OZN = ['placeholder', 'aria-label', 'title', 'alt'];
-  var YON = { ar: { K: 'ش', D: 'ق', G: 'ج', B: 'غ' }, id: { K: 'U', D: 'T', G: 'S', B: 'B' }, bn: { K: 'উ', D: 'পূ', G: 'দ', B: 'প' } }[dil] ||
-    { K: 'N', D: 'E', G: 'S', B: dil === 'fr' ? 'O' : 'W' };
+  var yh = BILGI[dil][4] || 'NESW', YON = { K: yh[0], D: yh[1], G: yh[2], B: yh[3] };
   function metin(n) {
     var p = n.parentNode; if (!p || p.nodeType !== 1) return;
     if (p.tagName === 'TITLE') { baslik(); return; }

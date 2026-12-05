@@ -7,7 +7,11 @@
   var L = window.MEAL_LISTE || [];
   function bul(id) { for (var i = 0; i < L.length; i++) if (L[i][0] === id) return L[i]; return null; }
   // Yeni arayüz dillerinde varsayılan meal o dilin Tanzil mealidir
-  var VARSAYILAN = { ar: 'ar.muyassar', id: 'id.indonesian', ur: 'ur.junagarhi', bn: 'bn.bengali' }[A.dil];
+  var VARSAYILAN = { ar: 'ar.muyassar', id: 'id.indonesian', ur: 'ur.junagarhi', bn: 'bn.bengali', ms: 'ms.basmeih', ru: 'ru.kuliev',
+    de: 'de.bubenheim', es: 'es.garcia', pt: 'pt.elhayek', sq: 'sq.ahmeti', bs: 'bs.korkut', az: 'az.musayev', uz: 'uz.sodik', sw: 'sw.barwani',
+    ha: 'ha.gumi', so: 'so.abduh', ps: 'ps.abdulwali', hi: 'hi.hindi', zh: 'zh.jian', ku: 'ku.asan', tt: 'tt.nugman', ug: 'ug.saleh',
+    ta: 'ta.tamil', ml: 'ml.abdulhameed', th: 'th.thai', it: 'it.piccardo', nl: 'nl.siregar', sv: 'sv.bernstrom', am: 'am.sadiq',
+    dv: 'dv.divehi', sd: 'sd.amroti' }[A.dil];
   var sec = typeof A.D.ayar.mealId === 'string' ? bul(A.D.ayar.mealId) : null;
   if (!sec && VARSAYILAN) sec = bul(VARSAYILAN);
   var VARS = { tr: ['Türkçe', 'Diyanet İşleri Başkanlığı'], en: ['English', 'Saheeh International'], fr: ['Français', 'Muhammad Hamidullah'] }[A.dil || 'tr'] ||
