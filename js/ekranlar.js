@@ -373,7 +373,7 @@
       (!A.yerel && 'caches' in window ? '<button class="btn kk" data-act="sureIndir" data-s="' + s + '" id="indirBtn">' + ik('indir', 'k') + 'İndir</button>' : '') +
       '</div>';
     var mOz = v.__meal ? (A.mealOz || '') : '', mb = A.mealBilgi && A.mealBilgi(v);
-    if (mb) h += '<div class="meal-kunye kucuk" style="text-align:center;margin:-4px 0 10px">Meal · <span translate="no">' + e(mb.mutercim) + '</span></div>';
+    if (mb) h += '<div class="meal-kunye kucuk" style="text-align:center;margin:-4px 0 10px"><span>Meal</span> · <span translate="no">' + e(mb.mutercim) + '</span></div>';
     if (s !== 1 && s !== 9) h += '<div class="besmele" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
     h += '<div id="ayetler" class="' + gosterSinif() + '">';
     for (var i = 0; i < v.length; i++) {
@@ -839,7 +839,7 @@
   E.esmaAc = function (el) {
     var i = +el.getAttribute('data-i'), x = S.esma[i], n = A.D.esma[i] || 0;
     A.panel(x[1], '<div style="text-align:center"><div class="ar" lang="ar" style="text-align:center;font-size:54px;line-height:1.8;color:var(--altin2)">' + e(x[0]) + '</div>' +
-      '<div class="an" style="font-size:18px;margin:4px 0 16px">' + e(x[2]) + '</div>' +
+      '<div class="an esma-an" style="font-size:18px;margin:4px 0 16px">' + e(x[2]) + '</div>' +
       '<button class="zikir-alan" id="esmaSay" style="min-height:170px" aria-label="Zikret: ' + e(x[1]) + '"><span class="sayi" style="font:200 56px var(--sans)" id="esmaN">' + n + '</span><span class="hedef" style="color:var(--sis)">' + e(A.esmaNida(x[1])) + '</span><span class="ipucu">Dokun</span></button>' +
       '<div class="satir" style="justify-content:space-between"><button class="btn kk" data-act="esmaYon" data-i="' + (i - 1) + '"' + (i === 0 ? ' disabled' : '') + '>' + ik('geri', 'k') + 'Önceki</button>' +
       '<button class="btn kk" data-act="esmaYon" data-i="' + (i + 1) + '"' + (i === S.esma.length - 1 ? ' disabled' : '') + '>Sonraki' + ik('sag', 'k') + '</button></div></div>');

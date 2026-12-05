@@ -6,7 +6,10 @@
   var A = window.A, V = A.V, E = A.EYLEM, e = A.e, ik = A.ik;
   var L = window.MEAL_LISTE || [];
   function bul(id) { for (var i = 0; i < L.length; i++) if (L[i][0] === id) return L[i]; return null; }
+  // Yeni arayüz dillerinde varsayılan meal o dilin Tanzil mealidir
+  var VARSAYILAN = { ar: 'ar.muyassar', id: 'id.indonesian', ur: 'ur.junagarhi', bn: 'bn.bengali' }[A.dil];
   var sec = typeof A.D.ayar.mealId === 'string' ? bul(A.D.ayar.mealId) : null;
+  if (!sec && VARSAYILAN) sec = bul(VARSAYILAN);
   var VARS = { tr: ['Türkçe', 'Diyanet İşleri Başkanlığı'], en: ['English', 'Saheeh International'], fr: ['Français', 'Muhammad Hamidullah'] }[A.dil || 'tr'] ||
     ['Türkçe', 'Diyanet İşleri Başkanlığı'];
   A.mealBilgi = function (v) { return sec && (!v || v.__meal === sec[0]) ? { ad: sec[1], mutercim: sec[2] } : { ad: VARS[0], mutercim: VARS[1] }; };
@@ -24,7 +27,7 @@
       '<div class="liste" id="mlListe"></div>', { odak: '#mlAra' });
     var ciz = function () {
       var q = A.norm(A.$('#mlAra').value);
-      var h = (!q || A.norm(VARS[0] + ' ' + VARS[1]).indexOf(q) >= 0) ? satir('', VARS[0], VARS[1]) : '';
+      var h = !VARSAYILAN && (!q || A.norm(VARS[0] + ' ' + VARS[1]).indexOf(q) >= 0) ? satir('', VARS[0], VARS[1]) : '';
       L.forEach(function (x) { if (!q || A.norm(x[1] + ' ' + x[2] + ' ' + x[4]).indexOf(q) >= 0) h += satir(x[0], x[1], x[2]); });
       A.$('#mlListe').innerHTML = h;
     };

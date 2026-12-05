@@ -1,18 +1,22 @@
-/* Sığınak · dil (Türkçe / English / Français). Arayüz Türkçe yazılır; EN/FR'de her çizimden sonra
+/* Sığınak · dil (Türkçe / English / Français / العربية / Bahasa Indonesia / اردو / বাংলা). Arayüz Türkçe yazılır; EN/FR'de her çizimden sonra
  * metinler cihazdaki sözlükle (data/dil-xx.js) çevrilir. Kur'an meali Tanzil'den (Saheeh International,
  * Hamidullah). Hiçbir yere istek göndermez; seçim yalnız bu cihazda tutulur. */
 (function () {
   'use strict';
   var A = window.A, V = A.V, E = A.EYLEM;
-  var ANAHTAR = 'sgn-dil', DILLER = ['tr', 'en', 'fr'];
+  var ANAHTAR = 'sgn-dil', DILLER = ['tr', 'en', 'fr', 'ar', 'id', 'ur', 'bn'];
+  // Yeni diller: yalnız arayüz çevrilir. Dinî açıklamalar Türkçe kalır (âlim kontrolü olmadan çevrilmez).
+  var YENI = { ar: 1, id: 1, ur: 1, bn: 1 }, RTL = { ar: 1, ur: 1 };
   var dil = null;
   try { dil = localStorage.getItem(ANAHTAR); } catch (err) {}
   if (DILLER.indexOf(dil) < 0) {
     var l = ((navigator.languages && navigator.languages[0]) || navigator.language || 'tr').toLowerCase();
-    dil = /^tr/.test(l) ? 'tr' : /^fr/.test(l) ? 'fr' : 'en';
+    dil = /^tr/.test(l) ? 'tr' : /^fr/.test(l) ? 'fr' : /^ar/.test(l) ? 'ar' : /^(id|in)\b/.test(l) ? 'id' : /^ur/.test(l) ? 'ur' : /^bn/.test(l) ? 'bn' : 'en';
   }
   A.dil = dil;
-  var YER = { tr: 'tr-TR', en: 'en-GB', fr: 'fr-FR' }[dil];
+  var YER = { tr: 'tr-TR', en: 'en-GB', fr: 'fr-FR', ar: 'ar', id: 'id-ID', ur: 'ur-PK', bn: 'bn-BD' }[dil];
+  var RAKAM = { numberingSystem: 'latn' };   // saatler Latin rakamla yazılıyor; tarihler de öyle olsun
+  function ops(o) { for (var k in RAKAM) o[k] = RAKAM[k]; return o; }
 
   /* ---------- dil seçimi (Ayarlar) ---------- */
   E.dil = function (el) {
@@ -23,37 +27,39 @@
   var ayarlar = V.ayarlar;
   V.ayarlar = function (p) {
     var r = ayarlar(p);
-    r.h = '<div class="kart" translate="no"><h2>Dil · Language · Langue</h2><div class="bolum" role="group" aria-label="Dil · Language · Langue">' +
-      [['tr', 'Türkçe'], ['en', 'English'], ['fr', 'Français']].map(function (x) {
-        return '<button data-act="dil" data-v="' + x[0] + '" lang="' + x[0] + '" class="' + (dil === x[0] ? 'secili' : '') + '">' + x[1] + '</button>';
+    r.h = '<div class="kart" translate="no"><h2>Dil · Language · اللغة</h2><div class="bolum" role="group" aria-label="Dil · Language · اللغة">' +
+      [['tr', 'Türkçe'], ['en', 'English'], ['fr', 'Français'], ['ar', 'العربية'], ['id', 'Bahasa Indonesia'], ['ur', 'اردو'], ['bn', 'বাংলা']].map(function (x) {
+        return '<button data-act="dil" data-v="' + x[0] + '" lang="' + x[0] + '"' + (RTL[x[0]] ? ' dir="rtl"' : '') + ' class="' + (dil === x[0] ? 'secili' : '') + '">' + x[1] + '</button>';
       }).join('') + '</div></div>' + r.h;
     return r;
   };
   if (dil === 'tr') return;
 
   document.documentElement.setAttribute('lang', dil);
+  if (RTL[dil]) document.documentElement.setAttribute('dir', 'rtl');
+  if (YENI[dil]) document.documentElement.setAttribute('data-yeni', dil);
 
   /* ---------- tarih ---------- */
   var ay = [], gun = [], gk = [];
   try {
-    for (var i = 0; i < 12; i++) ay.push(new Intl.DateTimeFormat(YER, { month: 'long' }).format(new Date(2024, i, 15)));
+    for (var i = 0; i < 12; i++) ay.push(new Intl.DateTimeFormat(YER, ops({ month: 'long' })).format(new Date(2024, i, 15)));
     for (var j = 0; j < 7; j++) {
       var t = new Date(2024, 0, 7 + j);   // 7 Ocak 2024 Pazar
-      gun.push(new Intl.DateTimeFormat(YER, { weekday: 'long' }).format(t));
-      gk.push(new Intl.DateTimeFormat(YER, { weekday: 'short' }).format(t).replace(/\.$/, ''));
+      gun.push(new Intl.DateTimeFormat(YER, ops({ weekday: 'long' })).format(t));
+      gk.push(new Intl.DateTimeFormat(YER, ops({ weekday: 'short' })).format(t).replace(/\.$/, ''));
     }
     var bas = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
     A.AYLAR = ay.map(bas); A.GUNLER = gun.map(bas); A.GUN_KISA = gk.map(bas);
   } catch (err) {}
   A.tarihYaz = function (t) {
-    try { return new Intl.DateTimeFormat(YER, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(t); }
+    try { return new Intl.DateTimeFormat(YER, ops({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })).format(t); }
     catch (err) { return t.toDateString(); }
   };
   A.hicriYaz = function (t) {
     try {
-      var p = new Intl.DateTimeFormat(YER + '-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(t), o = {};
+      var p = new Intl.DateTimeFormat(YER, ops({ calendar: 'islamic-umalqura', day: 'numeric', month: 'long', year: 'numeric' })).formatToParts(t), o = {};
       p.forEach(function (x) { o[x.type] = x.value; });
-      return o.day && o.month && o.year ? o.day + ' ' + o.month + ' ' + o.year.replace(/\D+$/, '') + ' AH' : '';
+      return o.day && o.month && o.year ? o.day + ' ' + o.month + ' ' + o.year.replace(/\D+$/, '') + ({ ar: ' هـ', ur: ' ھ', id: ' H', bn: ' হি.' }[dil] || ' AH') : '';
     } catch (err) { return ''; }
   };
 
@@ -61,21 +67,37 @@
   A.mealGrup = function () { return null; };   // Diyanet'in ortak meal grupları yalnız Türkçe mealde geçerli
   var yukle = A.yukle;
   A.yukle = function (src) {
-    if (src === 'data/meal-ara.js') return yukle('data/meal-ara-' + dil + '.js');
+    if (src === 'data/meal-ara.js') return yukle('data/meal-ara-' + (YENI[dil] ? 'en' : dil) + '.js');
     var m = /^data\/sure\/(\d{3})\.js$/.exec(src);
     if (!m) return yukle(src);
     var n = +m[1];
-    return Promise.all([yukle(src), yukle('data/meal-' + dil + '/' + m[1] + '.js').catch(function () {})]).then(function () {
-      var v = window.__SURE[n], t = window.__MEAL && window.__MEAL[n], o = window.__OKU && window.__OKU[n];
-      if (v && t && !v.__dil) { for (var k = 0; k < v.length; k++) { if (t[k]) v[k][2] = t[k]; if (o && o[k]) v[k][1] = o[k]; } v.__dil = dil; }
+    return Promise.all([yukle(src), yukle('data/meal-' + (YENI[dil] ? 'en' : dil) + '/' + m[1] + '.js').catch(function () {})]).then(function () {
+      var v = window.__SURE[n], t = !YENI[dil] && window.__MEAL && window.__MEAL[n], o = window.__OKU && window.__OKU[n];   // yeni dillerde meal: meal.js (Tanzil)
+      if (v && (t || o) && !v.__dil) { for (var k = 0; k < v.length; k++) { if (t && t[k]) v[k][2] = t[k]; if (o && o[k]) v[k][1] = o[k]; } v.__dil = dil; }
     });
   };
 
   /* ---------- paylaşım metni ---------- */
   var METIN = {
     en: 'Sığınak: Qur’an, prayer times, qibla, dhikr and duas. Free, no ads, works offline.',
-    fr: 'Sığınak : Coran, horaires de prière, qibla, dhikr et invocations. Gratuit, sans publicité, fonctionne hors ligne.'
+    fr: 'Sığınak : Coran, horaires de prière, qibla, dhikr et invocations. Gratuit, sans publicité, fonctionne hors ligne.',
+    ar: 'Sığınak: القرآن، مواقيت الصلاة، القبلة، الذكر والأدعية. مجاني، بلا إعلانات، يعمل دون إنترنت.',
+    id: 'Sığınak: Al-Qur’an, jadwal salat, kiblat, zikir, dan doa. Gratis, tanpa iklan, bisa offline.',
+    ur: 'Sığınak: قرآن، نماز کے اوقات، قبلہ، ذکر اور دعائیں۔ مفت، بغیر اشتہار، انٹرنیٹ کے بغیر چلتا ہے۔',
+    bn: 'Sığınak: কুরআন, নামাজের সময়, কিবলা, জিকির ও দোয়া। বিনামূল্যে, বিজ্ঞাপন নেই, অফলাইনে চলে।'
   }[dil];
+
+  /* ---------- yeni dillerde dinî açıklama bölümleri: Türkçe kalır, başta not ---------- */
+  if (YENI[dil]) {
+    var NOT = '<div class="kart dil-not" role="note"><p class="kucuk" style="margin:0">Bu bölüm şimdilik yalnız Türkçe. Dinî açıklamalar, bir din âliminin kontrolünden geçmeden başka dile çevrilmez.</p></div>';
+    var sar = function (ad, sart) {
+      var f = V[ad]; if (!f) return;
+      V[ad] = function (p) { var r = f(p); if (r && (!sart || sart(p || []))) r.h = NOT + (RTL[dil] ? '<div dir="ltr">' + (r.h || '') + '</div>' : (r.h || '')); return r; };
+    };
+    sar('ilmihal'); sar('kalbim');
+    sar('namaz', function (p) { return /^(hoca|ozel|abdest|rekat|bilgi)$/.test(p[0] || ''); });
+    sar('zikir', function (p) { return p[0] === 'tesbihat'; });
+  }
   E.paylas = function () { A.paylas({ title: 'Sığınak', text: METIN, url: A.LINK }); };
   E.whatsapp = function () { window.open('https://wa.me/?text=' + encodeURIComponent(METIN + '\n' + A.LINK), '_blank', 'noopener'); };
 
@@ -103,7 +125,7 @@
         // "anlam · Mekkî · 8 ayet" gibi birleşik satırlar: parça parça çevir
         if (oz.indexOf(' · ') > 0) {
           var deg2 = false, pr = oz.split(' · ').map(function (p) { var c = cevir(p); if (c !== null) { deg2 = true; return c; } return p; });
-          if (deg2) return m[1] + pr.join(' · ') + m[3];
+          if (deg2) return m[1] + pr.filter(function (x) { return x !== ''; }).join(' · ') + m[3];
         }
         if (window.__dilKacan && /[çğıöşüÇĞİÖŞÜ]/.test(k)) __dilKacan.add(k);
         return null;
@@ -119,13 +141,14 @@
   function atla(el) {
     for (var x = el; x && x.nodeType === 1; x = x.parentNode) {
       if (ATLA[x.tagName] || x.getAttribute('translate') === 'no') return true;
-      var lg = x.getAttribute('lang'); if (lg && lg !== dil) return lg === 'ar' || lg === 'tr';
       if (x === document.documentElement) break;
+      var lg = x.getAttribute('lang'); if (lg === 'ar' || lg === 'tr') return true; if (lg && lg !== dil) return false;
     }
     return false;
   }
   var OZN = ['placeholder', 'aria-label', 'title', 'alt'];
-  var YON = { K: 'N', D: 'E', G: 'S', B: dil === 'fr' ? 'O' : 'W' };
+  var YON = { ar: { K: 'ش', D: 'ق', G: 'ج', B: 'غ' }, id: { K: 'U', D: 'T', G: 'S', B: 'B' }, bn: { K: 'উ', D: 'পূ', G: 'দ', B: 'প' } }[dil] ||
+    { K: 'N', D: 'E', G: 'S', B: dil === 'fr' ? 'O' : 'W' };
   function metin(n) {
     var p = n.parentNode; if (!p || p.nodeType !== 1) return;
     if (p.tagName === 'TITLE') { baslik(); return; }
