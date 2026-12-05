@@ -995,6 +995,7 @@
       '<div class="sar"><button class="btn" data-act="disa">' + ik('indir', 'k') + 'Dışa aktar</button><label class="btn" style="cursor:pointer">' + ik('yukari', 'k') + 'İçe aktar<input type="file" id="iceDosya" accept="application/json,.json" class="sr"></label>' +
       '<button class="btn" data-act="hepsiniSil" style="color:var(--kirmizi)">' + ik('cop', 'k') + 'Sıfırla</button></div></div>';
     h += '<p class="kucuk" style="text-align:center;margin:20px 0 6px">Sığınak · ücretsiz, reklamsız, hesapsız · takip ve reklam yok</p>' +
+      '<p class="kucuk" style="text-align:center;margin:0 0 6px;color:var(--tur)">🌷 Türkiye’den sevgiyle</p>' +
       '<p class="kucuk kunye">Arapça metin: Tanzil Projesi (<a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">tanzil.net</a>), Uthmani · ' +
       'Meal: Diyanet İşleri Başkanlığı meali (Tanzil üzerinden) · Okunuş: Tanzil · ' +
       'Tilavet: Mişari Raşid el-Afâsî (everyayah.com, mp3quran.net) · ' +
