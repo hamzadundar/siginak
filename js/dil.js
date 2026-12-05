@@ -11,7 +11,9 @@
     bn: ['বাংলা', 'bn-BD', 0, ' হি.', ['উ', 'পূ', 'দ', 'প']], ms: ['Bahasa Melayu', 'ms-MY', 0, ' H', 'UTSB'],
     ru: ['Русский', 'ru-RU', 0, ' г. х.', 'СВЮЗ'], de: ['Deutsch', 'de-DE', 0, ' n. H.', 'NOSW'], es: ['Español', 'es-ES', 0, ' H', 'NESO'],
     pt: ['Português', 'pt-BR', 0, ' H', 'NLSO'], bs: ['Bosanski', 'bs-BA', 0, ' h.', 'SIJZ'], sq: ['Shqip', 'sq-AL', 0, ' h.', 'VLJP'],
-    az: ['Azərbaycanca', 'az-AZ', 0, ' h.'], uz: ['Oʻzbekcha', 'uz-UZ', 0, ' h.']
+    az: ['Azərbaycanca', 'az-AZ', 0, ' h.'], uz: ['Oʻzbekcha', 'uz-UZ', 0, ' h.'],
+    it: ['Italiano', 'it-IT', 0, ' E.', 'NESO'], nl: ['Nederlands', 'nl-NL', 0, ' AH', 'NOZW'], sv: ['Svenska', 'sv-SE', 0, ' AH', 'NÖSV'],
+    sw: ['Kiswahili', 'sw-KE', 0, ' H'], hi: ['हिन्दी', 'hi-IN'], zh: ['中文', 'zh-CN', 0, '', '北东南西'], ha: ['Hausa', 'ha-NG'], so: ['Soomaali', 'so-SO']
   };
   var ANAHTAR = 'sgn-dil', DILLER = Object.keys(BILGI);
   // Yeni diller (tr/en/fr dışındakiler): yalnız arayüz çevrilir. Dinî açıklamalar Türkçe kalır (âlim kontrolü olmadan çevrilmez).
