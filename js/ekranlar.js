@@ -372,12 +372,14 @@
       '<button class="btn kk" data-act="okumaAyar">' + ik('aa', 'k') + 'Görünüm</button>' +
       (!A.yerel && 'caches' in window ? '<button class="btn kk" data-act="sureIndir" data-s="' + s + '" id="indirBtn">' + ik('indir', 'k') + 'İndir</button>' : '') +
       '</div>';
+    var mOz = v.__meal ? (A.mealOz || '') : '', mb = A.mealBilgi && A.mealBilgi(v);
+    if (mb) h += '<div class="meal-kunye kucuk" style="text-align:center;margin:-4px 0 10px">Meal · <span translate="no">' + e(mb.mutercim) + '</span></div>';
     if (s !== 1 && s !== 9) h += '<div class="besmele" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
     h += '<div id="ayetler" class="' + gosterSinif() + '">';
     for (var i = 0; i < v.length; i++) {
       var a = i + 1, x = v[i], is = isaretli(s, a), g = A.mealGrup(s, a), an;
-      if (!g) an = '<div class="an">' + e(x[2]) + '</div>';
-      else if (g[0] === a) an = '<div class="an">' + e(x[2]) + ' <span class="ortak">' + e(A.mealGrupNot(s, g)) + '</span></div>';
+      if (!g) an = '<div class="an"' + mOz + '>' + e(x[2]) + '</div>';
+      else if (g[0] === a) an = '<div class="an"' + mOz + '>' + e(x[2]) + ' <span class="ortak">' + e(A.mealGrupNot(s, g)) + '</span></div>';
       else an = '<div class="an ortak-ref"><a href="#a' + g[0] + '" data-act="ayetaGit" data-a="' + g[0] + '">Meal: ' + g[0] + '–' + g[1] + '. ayetlerle birlikte, ' + g[0] + '. ayette ›</a></div>';
       h += '<div class="ayet' + (is ? ' isaretli' : '') + '" id="a' + a + '" data-a="' + a + '"><div class="ust-s"><span class="no-a">' + a + '</span>' +
         '<button class="ib" data-act="ayetCal" data-a="' + a + '" aria-label="' + a + '. ayetten dinle">' + ik('oynat', 'k') + '</button>' +
@@ -1001,7 +1003,8 @@
       'Meal: Diyanet İşleri Başkanlığı meali (Tanzil üzerinden) · Okunuş: Tanzil · ' +
       'Tilavet: Mişari Raşid el-Afâsî (everyayah.com, mp3quran.net) · ' +
       'Dua kayıtları: Hısnü’l-Müslim, okuyan Hamad ed-Düreyhim (hisnmuslim.com, islamhouse.com) · ' +
-      'Vakit yöntemi ve ilmihal: Diyanet İşleri Başkanlığı · Manyetik sapma: NOAA/BGS WMM2025 · Yazı: Amiri Quran (SIL OFL 1.1)</p>';
+      'Vakit yöntemi ve ilmihal: Diyanet İşleri Başkanlığı · Manyetik sapma: NOAA/BGS WMM2025 · Yazı: Amiri Quran (SIL OFL 1.1)</p>' +
+      '<p class="kucuk kunye">Diğer dillerdeki mealler: Tanzil.net (tanzil.net/trans). Her mealin mütercimi, meal seçiminde ve sure başında yazılıdır.</p>';
     return { t: 'Ayarlar', h: h, sonra: function () {
       boyutBagla();
       var f = A.$('#iceDosya');
